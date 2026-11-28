@@ -10,7 +10,12 @@ A dedicated cooldown timer and event clock widget built specifically for the **H
 
 ## ⚡ Features & How It Works
 
-1. **⏰ CAPTURE TIME (CST Quarter-Hour Clock):**
+1. **⊞ Condensed 3-Column Grid Table & View Switcher:**
+   - **3 Columns Across × Rows Down:** Re-worked desktop layout into a balanced, condensed 3-column table grid that fits your tasks on-screen with minimal scrolling.
+   - **View Toggle:** Easily switch between **⊞ 3-Column Grid** and **☰ Compact Table** view right from the top control bar.
+   - **Optimized Density:** Compact cards featuring task icon, name, duration badge, live CST/countdown timer, monospace command preview, 1-click **⚡ Copy & Open**, start/pause, reset, copy, and direct Discord link.
+
+2. **⏰ CAPTURE TIME (CST Quarter-Hour Clock):**
    - Positioned directly above **EXPLORE** as a dedicated real-time clock.
    - Accurately tracks **Central Standard Time (CST) - Chicago** (`America/Chicago`).
    - Counts down to every 15-minute mark of the hour (`:00`, `:15`, `:30`, `:45`, e.g., 1:00 PM, 1:15 PM, 1:30 PM, 1:45 PM).

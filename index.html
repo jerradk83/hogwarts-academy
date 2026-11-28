@@ -88,9 +88,10 @@
 
     .container {
       width: 100%;
-      max-width: 900px;
+      max-width: 1320px;
       position: relative;
       z-index: 1;
+      padding: 10px 16px 24px;
     }
 
     /* House Crest Banner Ribbon */
@@ -105,17 +106,17 @@
     }
 
     .house-seal {
-      width: 32px;
-      height: 32px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 14px;
+      font-size: 13px;
       font-family: var(--font-heading);
       font-weight: 900;
       border: 1px solid var(--gold-border);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6), 0 0 10px rgba(212, 175, 55, 0.2);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6), 0 0 8px rgba(212, 175, 55, 0.2);
       transition: transform 0.2s ease;
     }
 
@@ -128,17 +129,17 @@
     .house-r { background: linear-gradient(135deg, var(--ravenclaw-blue), #070e24); color: var(--ravenclaw-bronze); }
     .house-h { background: linear-gradient(135deg, #c49622, #372e29); color: #fff8d6; }
 
-    /* Hogwarts Header */
+    /* Hogwarts Header - Condensed & Elegant */
     header {
       background: linear-gradient(180deg, rgba(28, 22, 17, 0.95), rgba(19, 14, 11, 0.98));
       border: 2px solid var(--gold-burnished);
-      border-radius: 18px;
-      padding: 28px 30px 22px;
-      margin-bottom: 24px;
+      border-radius: 14px;
+      padding: 14px 22px 12px;
+      margin-bottom: 14px;
       box-shadow: 
-        0 12px 40px rgba(0, 0, 0, 0.7),
-        inset 0 0 30px rgba(0, 0, 0, 0.8),
-        0 0 24px rgba(212, 175, 55, 0.15);
+        0 8px 30px rgba(0, 0, 0, 0.7),
+        inset 0 0 25px rgba(0, 0, 0, 0.8),
+        0 0 20px rgba(212, 175, 55, 0.12);
       position: relative;
       text-align: center;
     }
@@ -148,61 +149,61 @@
       content: "✦";
       position: absolute;
       color: var(--gold-light);
-      font-size: 16px;
-      filter: drop-shadow(0 0 6px var(--gold-glow));
+      font-size: 14px;
+      filter: drop-shadow(0 0 5px var(--gold-glow));
     }
-    header::before { top: 8px; left: 12px; }
-    header::after { top: 8px; right: 12px; }
+    header::before { top: 6px; left: 10px; }
+    header::after { top: 6px; right: 10px; }
 
     .header-crest {
-      font-size: 40px;
+      font-size: 26px;
       line-height: 1;
-      margin-bottom: 8px;
+      margin-bottom: 2px;
       display: inline-block;
-      filter: drop-shadow(0 0 14px var(--gold-glow));
+      filter: drop-shadow(0 0 10px var(--gold-glow));
       animation: floatWand 4s ease-in-out infinite alternate;
     }
 
     @keyframes floatWand {
       0% { transform: translateY(0px) rotate(0deg); }
-      100% { transform: translateY(-4px) rotate(3deg); }
+      100% { transform: translateY(-3px) rotate(2deg); }
     }
 
     h1 {
       font-family: var(--font-display);
-      font-size: 28px;
+      font-size: 22px;
       letter-spacing: 2px;
       color: var(--gold-light);
       text-transform: uppercase;
-      text-shadow: 0 0 16px rgba(249, 226, 149, 0.45), 2px 2px 4px rgba(0, 0, 0, 0.8);
-      margin-bottom: 4px;
+      text-shadow: 0 0 12px rgba(249, 226, 149, 0.45), 2px 2px 4px rgba(0, 0, 0, 0.8);
+      margin-bottom: 2px;
     }
 
     .motto {
       font-family: var(--font-heading);
-      font-size: 12px;
-      letter-spacing: 2.5px;
+      font-size: 10.5px;
+      letter-spacing: 2px;
       color: var(--gold-burnished);
       text-transform: uppercase;
-      margin-bottom: 8px;
+      margin-bottom: 4px;
     }
 
     .subtitle {
-      font-size: 15px;
+      font-size: 13px;
       color: var(--parchment-muted);
       font-style: italic;
-      max-width: 600px;
-      margin: 0 auto 16px;
-      line-height: 1.4;
+      max-width: 650px;
+      margin: 0 auto 8px;
+      line-height: 1.3;
     }
 
     .controls-top {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
-      padding-top: 14px;
+      padding-top: 10px;
       border-top: 1px solid rgba(212, 175, 55, 0.2);
     }
 
@@ -240,26 +241,28 @@
       box-shadow: 0 0 14px rgba(249, 226, 149, 0.3);
     }
 
-    /* Grimoire / Scroll Timer Cards */
+    /* 3-Column Grid Table (Condensed Layout) */
     .timer-list {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 13px;
+      transition: all 0.25s ease;
     }
 
     .timer-card {
       background: linear-gradient(135deg, rgba(25, 19, 14, 0.95), rgba(17, 13, 10, 0.98));
       border: 1.5px solid var(--gold-burnished);
-      border-radius: 14px;
-      padding: 18px 22px;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: center;
-      gap: 18px;
-      transition: all 0.25s ease;
+      border-radius: 12px;
+      padding: 12px 13px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      transition: all 0.2s ease;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6), inset 0 0 15px rgba(0, 0, 0, 0.6);
+      min-height: 142px;
     }
 
     .timer-card::before {
@@ -272,18 +275,18 @@
 
     .timer-card:hover {
       border-color: var(--gold-light);
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.75), 0 0 20px rgba(212, 175, 55, 0.25);
-      transform: translateY(-1px);
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.75), 0 0 16px rgba(212, 175, 55, 0.25);
+      transform: translateY(-2px);
     }
 
     .timer-card.running {
       border-color: var(--gold-light);
-      box-shadow: 0 0 22px rgba(249, 226, 149, 0.25), inset 0 0 15px rgba(212, 175, 55, 0.1);
+      box-shadow: 0 0 18px rgba(249, 226, 149, 0.2), inset 0 0 12px rgba(212, 175, 55, 0.08);
     }
 
     .timer-card.ready-state {
       border-color: var(--success-green);
-      box-shadow: 0 0 24px rgba(46, 204, 113, 0.28);
+      box-shadow: 0 0 20px rgba(46, 204, 113, 0.25);
     }
 
     /* Golden Progress Bar */
@@ -291,7 +294,7 @@
       position: absolute;
       bottom: 0;
       left: 0;
-      height: 4px;
+      height: 3px;
       background: rgba(0, 0, 0, 0.6);
       width: 100%;
     }
@@ -300,7 +303,7 @@
       height: 100%;
       background: linear-gradient(90deg, var(--gold-dark), var(--gold-primary), var(--gold-bright));
       width: 0%;
-      box-shadow: 0 0 10px rgba(249, 226, 149, 0.6);
+      box-shadow: 0 0 8px rgba(249, 226, 149, 0.6);
       transition: width 0.3s linear;
     }
 
@@ -310,56 +313,67 @@
       width: 100% !important;
     }
 
-    /* Card Left Details */
-    .task-meta {
+    /* Card Row 1: Header (Icon, Name, Badges, Timer Display) */
+    .card-row-top {
       display: flex;
       align-items: center;
-      gap: 16px;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .task-meta-compact {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
     }
 
     .task-icon-orb {
-      font-size: 28px;
-      width: 52px;
-      height: 52px;
+      font-size: 20px;
+      width: 36px;
+      height: 36px;
       display: flex;
       align-items: center;
       justify-content: center;
       background: radial-gradient(circle at 35% 35%, #2a2018, #110d0a);
       border: 1.5px solid var(--gold-burnished);
-      border-radius: 12px;
+      border-radius: 9px;
       flex-shrink: 0;
-      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.8), 0 2px 8px rgba(0, 0, 0, 0.6);
-      filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.2));
+      box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.8), 0 2px 6px rgba(0, 0, 0, 0.5);
     }
 
-    .task-info {
-      flex: 1;
+    .task-info-compact {
       min-width: 0;
+      flex: 1;
     }
 
-    .task-title-row {
+    .task-name-compact {
+      font-family: var(--font-heading);
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: var(--gold-light);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 2px;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+    }
+
+    .task-badges-row {
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 6px;
+      gap: 4px;
       flex-wrap: wrap;
-    }
-
-    .task-name {
-      font-family: var(--font-heading);
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      color: var(--gold-light);
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
     }
 
     .badge-duration {
       font-family: var(--font-heading);
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
+      padding: 1.5px 5px;
+      border-radius: 4px;
       background: rgba(212, 175, 55, 0.15);
       color: var(--gold-bright);
       border: 1px solid var(--gold-burnished);
@@ -368,12 +382,12 @@
 
     .badge-status {
       font-family: var(--font-heading);
-      font-size: 11px;
+      font-size: 9.5px;
       font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 6px;
+      padding: 1.5px 5px;
+      border-radius: 4px;
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: 0.8px;
     }
 
     .badge-status.idle {
@@ -396,58 +410,104 @@
     }
 
     @keyframes candleFlicker {
-      0%, 100% { opacity: 0.85; filter: drop-shadow(0 0 4px var(--gold-glow)); }
-      50% { opacity: 1; filter: drop-shadow(0 0 10px var(--gold-glow)); }
-    }
-
-    .command-preview {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      color: var(--parchment-muted);
-      background: rgba(10, 8, 6, 0.7);
-      padding: 4px 10px;
-      border-radius: 6px;
-      display: inline-block;
-      max-width: 100%;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      border: 1px solid rgba(212, 175, 55, 0.15);
-      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.6);
-    }
-
-    /* Actions Right Column */
-    .task-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
+      0%, 100% { opacity: 0.85; filter: drop-shadow(0 0 3px var(--gold-glow)); }
+      50% { opacity: 1; filter: drop-shadow(0 0 8px var(--gold-glow)); }
     }
 
     .timer-display {
       font-family: var(--font-heading);
-      font-size: 24px;
+      font-size: 21px;
       font-weight: 800;
       color: var(--gold-light);
-      min-width: 95px;
       text-align: right;
-      letter-spacing: 1.5px;
-      text-shadow: 0 0 10px rgba(249, 226, 149, 0.4);
+      letter-spacing: 1px;
+      text-shadow: 0 0 8px rgba(249, 226, 149, 0.35);
+      flex-shrink: 0;
+      min-width: 65px;
     }
 
     .timer-display.ready {
       color: var(--success-green);
-      text-shadow: 0 0 10px rgba(46, 204, 113, 0.4);
+      text-shadow: 0 0 8px rgba(46, 204, 113, 0.4);
     }
 
-    .action-group {
+    /* Card Row 2: Monospace Incantation Preview */
+    .command-preview {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--parchment-muted);
+      background: rgba(10, 8, 6, 0.7);
+      padding: 3px 8px;
+      border-radius: 5px;
+      display: block;
+      width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Card Row 3: Action Buttons */
+    .card-actions-row {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 6px;
+      margin-top: 1px;
     }
 
-    /* Buttons */
+    .btn-compact {
+      padding: 5px 8px;
+      font-size: 11px;
+      border-radius: 6px;
+      gap: 3px;
+    }
+
+    .btn-quick-compact {
+      flex: 1;
+      justify-content: center;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn-icon-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    /* Compact Table Mode (Alternate View) */
+    .timer-list.view-table {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .timer-list.view-table .timer-card {
+      display: grid;
+      grid-template-columns: 240px 1fr 90px auto;
+      align-items: center;
+      gap: 12px;
+      padding: 7px 14px;
+      min-height: auto;
+    }
+
+    .timer-list.view-table .command-preview {
+      margin: 0;
+    }
+
+    .timer-list.view-table .card-actions-row {
+      margin-top: 0;
+      justify-content: flex-end;
+    }
+
+    /* Standard Buttons Base */
     .btn {
       font-family: var(--font-heading);
       font-size: 13px;
@@ -459,12 +519,12 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       transition: all 0.2s ease;
       user-select: none;
       line-height: 1;
       text-decoration: none;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
     }
 
     .btn:active {
@@ -727,19 +787,21 @@
       text-transform: uppercase;
     }
 
-    /* Responsive */
-    @media (max-width: 760px) {
-      .timer-card {
+    /* Responsive Grid */
+    @media (max-width: 1150px) {
+      .timer-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .timer-list {
         grid-template-columns: 1fr;
       }
-      .task-actions {
-        justify-content: space-between;
-        width: 100%;
-        border-top: 1px solid rgba(212, 175, 55, 0.15);
-        padding-top: 14px;
-      }
-      .timer-display {
-        text-align: left;
+      .timer-list.view-table .timer-card {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
       }
       .modal-actions-row {
         grid-template-columns: 1fr;
@@ -769,6 +831,9 @@
       <p class="subtitle">"An enchanted companion for Hogwarts students to time potion cauldrons, chamber expeditions, and career tasks with precision."</p>
 
       <div class="controls-top">
+        <button id="btnViewToggle" class="pill-btn active" onclick="toggleViewLayout()" title="Switch between 3-Column Grid and Compact Table">
+          <span id="viewIcon">⊞</span> <span id="viewText">3-Column Grid</span>
+        </button>
         <button id="btnNotifToggle" class="pill-btn" onclick="requestNotificationPermission()">
           <span>🔔</span> <span id="notifStatusText">Owl Post Alerts</span>
         </button>
@@ -1176,53 +1241,85 @@
       document.getElementById("alertModal").classList.add("active");
     }
 
-    // Render Cards with Harry Potter aesthetic
+    // View Layout Mode (3-Column Grid or Compact Table)
+    let currentViewMode = localStorage.getItem("hogwarts_view_layout") || "grid";
+
+    function applyViewMode() {
+      const listEl = document.getElementById("timerList");
+      const viewText = document.getElementById("viewText");
+      const viewIcon = document.getElementById("viewIcon");
+      const btnToggle = document.getElementById("btnViewToggle");
+      if (!listEl) return;
+
+      if (currentViewMode === "table") {
+        listEl.classList.add("view-table");
+        if (viewText) viewText.textContent = "Compact Table";
+        if (viewIcon) viewIcon.textContent = "☰";
+        if (btnToggle) btnToggle.classList.add("active");
+      } else {
+        listEl.classList.remove("view-table");
+        if (viewText) viewText.textContent = "3-Column Grid";
+        if (viewIcon) viewIcon.textContent = "⊞";
+        if (btnToggle) btnToggle.classList.add("active");
+      }
+    }
+
+    function toggleViewLayout() {
+      currentViewMode = (currentViewMode === "grid") ? "table" : "grid";
+      localStorage.setItem("hogwarts_view_layout", currentViewMode);
+      applyViewMode();
+      showToast(currentViewMode === "table" ? "📋 Switched to Compact Table View" : "⊞ Switched to 3-Column Grid View");
+    }
+
+    // Render Cards with Harry Potter aesthetic in a 3-Column Condensed Grid
     function renderCards() {
       const listEl = document.getElementById("timerList");
       listEl.innerHTML = "";
 
-      // 1. CAPTURE TIME CST QUARTER-HOUR CLOCK (Placed directly above Explore)
+      // 1. CAPTURE TIME CST QUARTER-HOUR CLOCK (Slot 1 in 3-Column Grid)
       const captureCard = document.createElement("div");
       captureCard.id = "card-capture-time";
       captureCard.className = "timer-card running";
-      captureCard.style.borderColor = "rgba(212, 175, 55, 0.6)";
-      captureCard.style.boxShadow = "0 4px 20px rgba(0, 0, 0, 0.6), inset 0 0 15px rgba(212, 175, 55, 0.08)";
+      captureCard.style.borderColor = "rgba(212, 175, 55, 0.7)";
+      captureCard.style.boxShadow = "0 4px 18px rgba(0, 0, 0, 0.6), inset 0 0 12px rgba(212, 175, 55, 0.08)";
 
       captureCard.innerHTML = `
         <div class="progress-bar-bg">
           <div class="progress-bar-fill" id="progress-capture-time" style="background: linear-gradient(90deg, #b8860b, #d4af37, #f7d070);"></div>
         </div>
 
-        <div class="task-meta">
-          <div class="task-icon-orb" style="border-color: #f7d070; box-shadow: 0 0 12px rgba(212, 175, 55, 0.4); font-size: 20px;">⏰</div>
-          <div class="task-info">
-            <div class="task-title-row">
-              <span class="task-name" style="color: #f7d070; letter-spacing: 2px;">CAPTURE TIME</span>
-              <span class="badge-duration" style="border-color: #d4af37; color: #f7d070; background: rgba(212, 175, 55, 0.1);">15M CST</span>
-              <span class="badge-status running" id="status-badge-capture-time" style="background: rgba(212, 175, 55, 0.15); border-color: #d4af37; color: #f7d070;">
-                🕒 CST Clock
-              </span>
+        <div class="card-row-top">
+          <div class="task-meta-compact">
+            <div class="task-icon-orb" style="border-color: #f7d070; box-shadow: 0 0 10px rgba(212, 175, 55, 0.4); font-size: 20px;">⏰</div>
+            <div class="task-info-compact">
+              <div class="task-name-compact" style="color: #f7d070; letter-spacing: 0.8px;">CAPTURE TIME</div>
+              <div class="task-badges-row">
+                <span class="badge-duration" style="border-color: #d4af37; color: #f7d070; background: rgba(212, 175, 55, 0.1);">15M CST</span>
+                <span class="badge-status running" id="status-badge-capture-time" style="background: rgba(212, 175, 55, 0.15); border-color: #d4af37; color: #f7d070;">
+                  🕒 CST Clock
+                </span>
+              </div>
             </div>
-            <div class="command-preview" id="capture-cst-preview" title="Central Standard Time (Chicago)">Next: --:-- -- CST &nbsp;•&nbsp; Chicago Time</div>
           </div>
-        </div>
-
-        <div class="task-actions">
-          <div style="display: flex; flex-direction: column; align-items: flex-end; min-width: 120px;">
+          <div style="text-align: right; flex-shrink: 0;">
             <div class="timer-display" id="display-capture-time" style="color: #f7d070; text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);">
               --:--
             </div>
-            <div id="cst-clock-sub" style="font-family: var(--font-mono); font-size: 11px; color: var(--parchment-muted); margin-top: 2px;">
+            <div id="cst-clock-sub" style="font-family: var(--font-mono); font-size: 10px; color: var(--parchment-muted); margin-top: 2px;">
               --:--:-- CST
             </div>
           </div>
+        </div>
 
-          <div class="action-group">
-            <a class="btn btn-quick" href="${CAPTURE_DISCORD_URI}" style="text-decoration: none; padding: 9px 18px; font-weight: 600;" title="Open Capture Channel in Discord Desktop App">
-              <span>⚡</span> Open Capture
-            </a>
-            <a class="btn btn-discord" href="${CAPTURE_DISCORD_URI}" title="Open Discord Channel">
-              <svg width="15" height="12" viewBox="0 0 127.14 96.36" fill="currentColor">
+        <div class="command-preview" id="capture-cst-preview" title="Central Standard Time (Chicago)">Next: --:-- -- CST &nbsp;•&nbsp; Chicago Time</div>
+
+        <div class="card-actions-row">
+          <a class="btn btn-quick btn-quick-compact" href="${CAPTURE_DISCORD_URI}" style="text-decoration: none;" title="Open Capture Channel in Discord Desktop App">
+            <span>⚡</span> Open Capture
+          </a>
+          <div class="btn-icon-group">
+            <a class="btn btn-discord btn-compact" href="${CAPTURE_DISCORD_URI}" title="Open Discord Channel">
+              <svg width="14" height="11" viewBox="0 0 127.14 96.36" fill="currentColor">
                 <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,45.91,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,45.91,96.12,53,91.08,65.69,84.69,65.69Z"/>
               </svg>
             </a>
@@ -1246,45 +1343,42 @@
             <div class="progress-bar-fill" id="progress-${task.id}" style="width: ${timer.isRunning ? percent : (isReady ? 0 : percent)}%"></div>
           </div>
 
-          <div class="task-meta">
-            <div class="task-icon-orb">${task.icon}</div>
-            <div class="task-info">
-              <div class="task-title-row">
-                <span class="task-name">${task.name}</span>
-                <span class="badge-duration">${formatDurationLabel(task.durationSec)}</span>
-                <span class="badge-status ${timer.isRunning ? 'running' : 'idle'}" id="status-badge-${task.id}">
-                  ${timer.isRunning ? 'Brewing' : 'Ready'}
-                </span>
+          <div class="card-row-top">
+            <div class="task-meta-compact">
+              <div class="task-icon-orb">${task.icon}</div>
+              <div class="task-info-compact">
+                <div class="task-name-compact">${task.name}</div>
+                <div class="task-badges-row">
+                  <span class="badge-duration">${formatDurationLabel(task.durationSec)}</span>
+                  <span class="badge-status ${timer.isRunning ? 'running' : 'idle'}" id="status-badge-${task.id}">
+                    ${timer.isRunning ? 'Brewing' : 'Ready'}
+                  </span>
+                </div>
               </div>
-              <div class="command-preview" title="Incantation to copy">${task.command}</div>
             </div>
-          </div>
-
-          <div class="task-actions">
             <div class="timer-display" id="display-${task.id}">
               ${formatTime(timer.remainingSec)}
             </div>
+          </div>
 
-            <div class="action-group">
+          <div class="command-preview" title="Incantation to copy">${task.command}</div>
+
+          <div class="card-actions-row">
+            <button class="btn btn-quick btn-quick-compact" onclick="copyAndOpenDiscord('${task.id}')" title="1-Click: Copy incantation & fly to Discord">
+              <span>⚡</span> Copy & Open
+            </button>
+
+            <div class="btn-icon-group">
               ${timer.isRunning ? `
-                <button class="btn btn-pause" onclick="pauseTimer('${task.id}')" title="Pause Time-Turner">⏸️</button>
+                <button class="btn btn-pause btn-compact" onclick="pauseTimer('${task.id}')" title="Pause Time-Turner">⏸️</button>
               ` : `
-                <button class="btn btn-start" onclick="startTimer('${task.id}')" title="Turn Time-Turner (Start)">▶️ Start</button>
+                <button class="btn btn-start btn-compact" onclick="startTimer('${task.id}')" title="Turn Time-Turner (Start)">▶️</button>
               `}
-              <button class="btn btn-reset" onclick="resetTimer('${task.id}')" title="Reset Cooldown">🔄</button>
-            </div>
-
-            <div class="action-group">
-              <button class="btn btn-quick" onclick="copyAndOpenDiscord('${task.id}')" title="1-Click: Copy incantation & fly to Discord. (You start the timer manually)">
-                <span>⚡</span> Copy & Open
-              </button>
-
-              <button class="btn btn-copy" id="btn-copy-${task.id}" onclick="copyCommand('${task.id}', '${task.command.replace(/'/g, "\\'")}')" title="Copy Incantation Only">
-                <span>📋</span>
-              </button>
+              <button class="btn btn-reset btn-compact" onclick="resetTimer('${task.id}')" title="Reset Cooldown">🔄</button>
+              <button class="btn btn-copy btn-compact" id="btn-copy-${task.id}" onclick="copyCommand('${task.id}', '${task.command.replace(/'/g, "\\'")}')" title="Copy Incantation Only">📋</button>
               
-              <a class="btn btn-discord" href="${getDiscordUri(task.channelId)}" title="Open in Discord Desktop Client">
-                <svg width="15" height="12" viewBox="0 0 127.14 96.36" fill="currentColor">
+              <a class="btn btn-discord btn-compact" href="${getDiscordUri(task.channelId)}" title="Open in Discord Desktop Client">
+                <svg width="14" height="11" viewBox="0 0 127.14 96.36" fill="currentColor">
                   <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,45.91,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,45.91,96.12,53,91.08,65.69,84.69,65.69Z"/>
                 </svg>
               </a>
@@ -1295,6 +1389,63 @@
         listEl.appendChild(card);
       });
 
+      // 3. HOGWARTS COMMAND HUB / PORTAL (Slot 12 for a balanced 3x4 Grid)
+      const hubCard = document.createElement("div");
+      hubCard.id = "card-hogwarts-hub";
+      hubCard.className = "timer-card";
+      hubCard.style.borderColor = "rgba(212, 175, 55, 0.45)";
+      hubCard.style.background = "linear-gradient(135deg, rgba(28, 20, 14, 0.95), rgba(16, 12, 9, 0.98))";
+
+      hubCard.innerHTML = `
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" style="width: 100%; background: linear-gradient(90deg, #d4af37, #f7d070);"></div>
+        </div>
+
+        <div class="card-row-top">
+          <div class="task-meta-compact">
+            <div class="task-icon-orb" style="border-color: var(--gold-primary); font-size: 20px;">⚡</div>
+            <div class="task-info-compact">
+              <div class="task-name-compact" style="color: var(--gold-bright); letter-spacing: 0.8px;">HOGWARTS REALM</div>
+              <div class="task-badges-row">
+                <span class="badge-duration" style="background: rgba(212, 175, 55, 0.15); border-color: var(--gold-burnished); color: var(--gold-bright);">10 TASKS</span>
+                <span class="badge-status ready">ACTIVE</span>
+              </div>
+            </div>
+          </div>
+          <div style="text-align: right; flex-shrink: 0;">
+            <div style="font-family: var(--font-heading); font-size: 13px; color: var(--gold-light); font-weight: 700;">
+              🏰 ACADEMY
+            </div>
+            <div style="font-family: var(--font-mono); font-size: 10px; color: var(--parchment-muted); margin-top: 2px;">
+              Floo Network
+            </div>
+          </div>
+        </div>
+
+        <div class="command-preview" style="color: var(--gold-light); display: flex; align-items: center; justify-content: space-between;">
+          <span>🔥 Cloud Sync: Cross-Device Active</span>
+          <span style="color: var(--parchment-muted); font-size: 10px;">CST Chicago</span>
+        </div>
+
+        <div class="card-actions-row">
+          <button class="btn btn-quick btn-quick-compact" onclick="openSyncModal()" style="font-size: 11.5px; padding: 6px 10px;" title="Open Floo Network Sync Settings">
+            <span>🔥</span> Floo Sync
+          </button>
+          <div class="btn-icon-group">
+            <button class="btn btn-pause btn-compact" onclick="toggleSound()" title="Toggle Sound">
+              <span>🔊</span>
+            </button>
+            <a class="btn btn-discord btn-compact" href="discord://discord.com/channels/${SERVER_ID}" title="Open Hogwarts Discord">
+              <svg width="14" height="11" viewBox="0 0 127.14 96.36" fill="currentColor">
+                <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,45.91,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,45.91,96.12,53,91.08,65.69,84.69,65.69Z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      `;
+      listEl.appendChild(hubCard);
+
+      applyViewMode();
       updateCaptureClock();
     }
 
