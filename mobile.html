@@ -1143,14 +1143,11 @@
           });
           notif.onclick = () => {
             window.focus();
-            openCaptureModal(strikeStr);
           };
         } catch (e) {
           console.warn("OS Notification error", e);
         }
       }
-
-      openCaptureModal(strikeStr);
     }
 
     function openCaptureModal(strikeStr) {
@@ -1701,7 +1698,6 @@
         playMagicalChime();
       }
       triggerHaptic([200, 100, 200]);
-      openModal(task);
     }
 
     function openModal(task) {

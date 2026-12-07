@@ -1714,14 +1714,11 @@
           });
           notif.onclick = () => {
             window.focus();
-            openCaptureModal(strikeStr);
           };
         } catch (e) {
           console.warn("OS Notification error", e);
         }
       }
-
-      openCaptureModal(strikeStr);
     }
 
     function openCaptureModal(strikeStr) {
@@ -2147,14 +2144,11 @@
           });
           notif.onclick = () => {
             window.focus();
-            openModal(task);
           };
         } catch (e) {
           console.warn("OS Notification error", e);
         }
       }
-
-      openModal(task);
     }
 
     // Modal Popup Management
