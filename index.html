@@ -88,10 +88,10 @@
 
     .container {
       width: 100%;
-      max-width: 1320px;
+      max-width: 1400px;
       position: relative;
       z-index: 1;
-      padding: 10px 16px 24px;
+      padding: 6px 14px 24px;
     }
 
     /* House Crest Banner Ribbon */
@@ -241,11 +241,224 @@
       box-shadow: 0 0 14px rgba(249, 226, 149, 0.3);
     }
 
+    /* Left Sidebar + Side Screen Workspace Layout */
+    .workspace-layout {
+      display: grid;
+      grid-template-columns: 235px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .tabs-sidebar {
+      background: linear-gradient(180deg, rgba(25, 19, 14, 0.96), rgba(16, 12, 9, 0.98));
+      border: 1.5px solid var(--gold-burnished);
+      border-radius: 14px;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      position: sticky;
+      top: 14px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.7), inset 0 0 18px rgba(0, 0, 0, 0.7);
+    }
+
+    .sidebar-section-title {
+      font-family: var(--font-heading);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      color: var(--gold-burnished);
+      text-transform: uppercase;
+      padding: 2px 8px 6px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+      margin-bottom: 4px;
+    }
+
+    .sidebar-capture-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 9px;
+      padding: 7px 10px;
+      margin-bottom: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .sidebar-capture-pill:hover {
+      background: rgba(212, 175, 55, 0.2);
+      border-color: var(--gold-light);
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.25);
+    }
+
+    .sidebar-capture-label {
+      font-family: var(--font-heading);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #f7d070;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .sidebar-capture-time {
+      font-family: var(--font-heading);
+      font-size: 13px;
+      font-weight: 800;
+      color: #f7d070;
+      letter-spacing: 0.8px;
+    }
+
+    .tab-btn {
+      width: 100%;
+      background: rgba(20, 15, 11, 0.65);
+      border: 1px solid rgba(212, 175, 55, 0.16);
+      border-left: 3px solid transparent;
+      border-radius: 9px;
+      padding: 8px 10px;
+      color: var(--parchment-muted);
+      font-family: var(--font-heading);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: all 0.18s ease;
+      text-align: left;
+      user-select: none;
+    }
+
+    .tab-btn:hover {
+      background: rgba(212, 175, 55, 0.12);
+      border-color: rgba(212, 175, 55, 0.4);
+      color: var(--parchment-light);
+      transform: translateX(2px);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.26), rgba(140, 111, 26, 0.14));
+      border-color: var(--gold-light);
+      border-left: 3px solid var(--gold-bright);
+      color: var(--gold-bright);
+      box-shadow: 0 2px 14px rgba(212, 175, 55, 0.2);
+    }
+
+    .tab-btn-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .tab-btn-icon {
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .tab-btn-label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tab-badge {
+      font-family: var(--font-heading);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--parchment-muted);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      flex-shrink: 0;
+    }
+
+    .tab-badge.running {
+      background: rgba(212, 175, 55, 0.25);
+      color: var(--gold-bright);
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 8px rgba(249, 226, 149, 0.35);
+    }
+
+    /* Right Side Content Screen */
+    .tab-content-panel {
+      background: linear-gradient(180deg, rgba(22, 17, 13, 0.78), rgba(14, 11, 8, 0.88));
+      border: 1.5px solid rgba(184, 147, 43, 0.5);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.65), inset 0 0 24px rgba(0, 0, 0, 0.5);
+      min-height: 460px;
+      animation: fadeSlideIn 0.2s ease;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0.6; transform: translateX(4px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .tab-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.24);
+    }
+
+    .tab-panel-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tab-panel-icon {
+      font-size: 24px;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: radial-gradient(circle at 35% 35%, #2a2018, #110d0a);
+      border: 1.5px solid var(--gold-burnished);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+    }
+
+    .tab-panel-title {
+      font-family: var(--font-display);
+      font-size: 19px;
+      color: var(--gold-light);
+      letter-spacing: 1px;
+    }
+
+    .tab-panel-desc {
+      font-size: 13px;
+      color: var(--parchment-muted);
+      font-style: italic;
+    }
+
+    .tab-panel-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     /* 3-Column Grid Table (Condensed Layout) */
     .timer-list {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 13px;
+      gap: 12px;
       transition: all 0.25s ease;
     }
 
@@ -788,13 +1001,42 @@
     }
 
     /* Responsive Grid */
-    @media (max-width: 1150px) {
+    @media (max-width: 1240px) {
       .timer-list {
         grid-template-columns: repeat(2, 1fr);
       }
     }
 
-    @media (max-width: 720px) {
+    @media (max-width: 900px) {
+      .workspace-layout {
+        grid-template-columns: 1fr;
+      }
+      .tabs-sidebar {
+        position: static;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 10px;
+      }
+      .sidebar-section-title {
+        width: 100%;
+        padding-bottom: 4px;
+      }
+      .sidebar-capture-pill {
+        width: 100%;
+        margin-bottom: 2px;
+      }
+      .tab-btn {
+        width: auto;
+        flex: 1 1 135px;
+        border-left: 1px solid rgba(212, 175, 55, 0.16);
+      }
+      .tab-btn.active {
+        border-left: 1px solid var(--gold-bright);
+      }
+    }
+
+    @media (max-width: 660px) {
       .timer-list {
         grid-template-columns: 1fr;
       }
@@ -852,8 +1094,23 @@
       </div>
     </header>
 
-    <!-- Timer List -->
-    <main class="timer-list" id="timerList"></main>
+    <!-- Left Sidebar + Right Side Screen -->
+    <div class="workspace-layout">
+      <aside class="tabs-sidebar" aria-label="Hogwarts Chapters">
+        <div class="sidebar-section-title">Spellbook Tabs</div>
+        <a class="sidebar-capture-pill" href="discord://discord.com/channels/1566057824159793233/1566456160368730213" title="Live CST Quarter-Hour Capture Countdown — Click to Open Capture Channel">
+          <span class="sidebar-capture-label"><span>⏰</span> CAPTURE</span>
+          <span class="sidebar-capture-time" id="sidebar-capture-countdown">--:--</span>
+        </a>
+        <div id="tabsNavList" style="display: flex; flex-direction: column; gap: 5px; width: 100%;"></div>
+      </aside>
+
+      <section class="tab-content-panel" id="tabContentPanel">
+        <div class="tab-panel-header" id="tabPanelHeader"></div>
+        <!-- Timer List -->
+        <main class="timer-list" id="timerList"></main>
+      </section>
+    </div>
 
     <!-- Footer Information -->
     <footer>
@@ -942,7 +1199,95 @@
     const CAPTURE_CHANNEL_ID = "1566456160368730213";
     const CAPTURE_DISCORD_URI = `discord://discord.com/channels/${SERVER_ID}/${CAPTURE_CHANNEL_ID}`;
 
+    const TABS_DATA = [
+      {
+        id: "activities",
+        name: "Activities",
+        icon: "⚡",
+        channelId: null,
+        desc: "All current cooldown timers & Capture Time CST clock",
+        includeCaptureClock: true,
+        taskIds: [
+          "explore", "work", "pet_treat", "career_work", "harvest_mandrake",
+          "beast_train", "beast_feed", "quidditch", "divination", "riddle"
+        ]
+      },
+      {
+        id: "daily",
+        name: "Daily",
+        icon: "☀️",
+        channelId: "1566456138067738849",
+        desc: "24-hour daily check-ins, quests & claims",
+        taskIds: ["daily", "quests", "questclaim"]
+      },
+      {
+        id: "creatures",
+        name: "Creatures",
+        icon: "🐉",
+        channelId: "1566456160368730213",
+        desc: "Feed & train magical creatures",
+        taskIds: ["beast_feed", "beast_train"]
+      },
+      {
+        id: "quidditch",
+        name: "Quidditch",
+        icon: "🧹",
+        channelId: "1566456162906542130",
+        desc: "Quidditch pitch & broomstick matches",
+        taskIds: ["quidditch"]
+      },
+      {
+        id: "classroom",
+        name: "Classroom",
+        icon: "📚",
+        channelId: "1566456166177837126",
+        desc: "Lessons, ancient runes & teaching",
+        taskIds: ["lesson", "runes", "teach"]
+      },
+      {
+        id: "riddle",
+        name: "Riddle",
+        icon: "🧩",
+        channelId: "1566456166177837126",
+        desc: "Riddles, hidden secrets & divination",
+        taskIds: ["riddle", "hidden", "divination"]
+      },
+      {
+        id: "forest",
+        name: "Forest",
+        icon: "🌲",
+        channelId: "1566456169814560918",
+        desc: "Forbidden Forest exploration & mandrake harvest",
+        taskIds: ["explore", "harvest_mandrake"]
+      },
+      {
+        id: "secret_quest",
+        name: "Secret Quest",
+        icon: "🗝️",
+        channelId: "1566456171018190989",
+        desc: "Story chapters & secret discoveries",
+        taskIds: ["story", "secret"]
+      },
+      {
+        id: "event",
+        name: "Event",
+        icon: "🎉",
+        channelId: "1566456172150661170",
+        desc: "Special events & boss battles",
+        taskIds: ["event_status", "event_play", "boss_attack"]
+      },
+      {
+        id: "great_hall",
+        name: "Great Hall",
+        icon: "🏰",
+        channelId: "1566456173505552414",
+        desc: "House work & career talents",
+        taskIds: ["work", "career_talent"]
+      }
+    ];
+
     const TASKS_DATA = [
+      // Existing / Activities Tasks (with updated Channel IDs)
       {
         id: "explore",
         name: "EXPLORE",
@@ -957,7 +1302,7 @@
         icon: "📜",
         durationSec: 1800, // 30 minutes
         command: "/work",
-        channelId: "1566456138067738849"
+        channelId: "1566456173505552414"
       },
       {
         id: "pet_treat",
@@ -981,7 +1326,7 @@
         icon: "🪴",
         durationSec: 7200, // 2 hours
         command: "/harvest",
-        channelId: "1566456143851692143"
+        channelId: "1566456169814560918"
       },
       {
         id: "beast_train",
@@ -989,7 +1334,7 @@
         icon: "🎯",
         durationSec: 14400, // 4 hours
         command: "/beast train",
-        channelId: "1566456143851692143"
+        channelId: "1566456160368730213"
       },
       {
         id: "beast_feed",
@@ -997,7 +1342,7 @@
         icon: "🥩",
         durationSec: 21600, // 6 hours
         command: "/beast feed",
-        channelId: "1566456143851692143"
+        channelId: "1566456160368730213"
       },
       {
         id: "quidditch",
@@ -1013,7 +1358,7 @@
         icon: "🔮",
         durationSec: 14400, // 4 hours
         command: "/divination",
-        channelId: "1566456167150915700"
+        channelId: "1566456166177837126"
       },
       {
         id: "riddle",
@@ -1021,9 +1366,128 @@
         icon: "🧩",
         durationSec: 240, // 4 minutes
         command: "/riddle",
-        channelId: "1566456167150915700"
+        channelId: "1566456166177837126"
+      },
+      // Daily Tab Tasks
+      {
+        id: "daily",
+        name: "DAILY",
+        icon: "☀️",
+        durationSec: 86400, // 24 hours
+        command: "/daily",
+        channelId: "1566456138067738849"
+      },
+      {
+        id: "quests",
+        name: "QUESTS",
+        icon: "📋",
+        durationSec: 86400, // 24 hours
+        command: "/quests",
+        channelId: "1566456138067738849"
+      },
+      {
+        id: "questclaim",
+        name: "QUEST CLAIM",
+        icon: "🏆",
+        durationSec: 86400, // 24 hours
+        command: "/questclaim",
+        channelId: "1566456138067738849"
+      },
+      // Classroom Tab Tasks
+      {
+        id: "lesson",
+        name: "LESSON",
+        icon: "📖",
+        durationSec: 120, // 2 minutes
+        command: "/lesson",
+        channelId: "1566456166177837126"
+      },
+      {
+        id: "runes",
+        name: "RUNES",
+        icon: "🪨",
+        durationSec: 240, // 4 minutes
+        command: "/runes",
+        channelId: "1566456166177837126"
+      },
+      {
+        id: "teach",
+        name: "TEACH",
+        icon: "🎓",
+        durationSec: 3600, // 1 hour
+        command: "/teach",
+        channelId: "1566456166177837126"
+      },
+      // Riddle Tab New Task
+      {
+        id: "hidden",
+        name: "HIDDEN",
+        icon: "🕯️",
+        durationSec: 240, // 4 minutes
+        command: "/hidden",
+        channelId: "1566456166177837126"
+      },
+      // Secret Quest Tab Tasks
+      {
+        id: "story",
+        name: "STORY",
+        icon: "📜",
+        durationSec: 300, // 5 minutes
+        command: "/story",
+        channelId: "1566456171018190989"
+      },
+      {
+        id: "secret",
+        name: "SECRET",
+        icon: "👁️",
+        durationSec: 0,
+        noTimer: true,
+        command: "/secret",
+        channelId: "1566456171018190989"
+      },
+      // Event Tab Tasks
+      {
+        id: "event_status",
+        name: "EVENT STATUS",
+        icon: "📊",
+        durationSec: 0,
+        noTimer: true,
+        command: "/event status",
+        channelId: "1566456172150661170"
+      },
+      {
+        id: "event_play",
+        name: "EVENT PLAY",
+        icon: "🎮",
+        durationSec: 0,
+        noTimer: true,
+        command: "/event play",
+        channelId: "1566456172150661170"
+      },
+      {
+        id: "boss_attack",
+        name: "BOSS ATTACK",
+        icon: "⚔️",
+        durationSec: 0,
+        noTimer: true,
+        command: "/boss attack",
+        channelId: "1566456172150661170"
+      },
+      // Great Hall Tab New Task
+      {
+        id: "career_talent",
+        name: "CAREER TALENT",
+        icon: "🌟",
+        durationSec: 7200, // 2 hours
+        command: "/career talent",
+        channelId: "1566456173505552414"
       }
     ];
+
+    let activeTabId = localStorage.getItem("hogwarts_active_tab") || "activities";
+    if (!TABS_DATA.some(t => t.id === activeTabId)) {
+      activeTabId = "activities";
+    }
 
     // State management
     let state = {
@@ -1048,6 +1512,7 @@
 
       // Initialize missing tasks
       TASKS_DATA.forEach(task => {
+        if (task.noTimer) return;
         if (!state.timers[task.id]) {
           state.timers[task.id] = {
             isRunning: false,
@@ -1157,6 +1622,11 @@
     function updateCaptureClock() {
       const info = getCSTInfo();
       
+      const sidebarCapEl = document.getElementById("sidebar-capture-countdown");
+      if (sidebarCapEl) {
+        sidebarCapEl.textContent = formatTime(info.remainingSec);
+      }
+
       const displayEl = document.getElementById("display-capture-time");
       if (displayEl) {
         displayEl.textContent = formatTime(info.remainingSec);
@@ -1271,68 +1741,197 @@
       showToast(currentViewMode === "table" ? "📋 Switched to Compact Table View" : "⊞ Switched to 3-Column Grid View");
     }
 
-    // Render Cards with Harry Potter aesthetic in a 3-Column Condensed Grid
+    function selectTab(tabId) {
+      if (!TABS_DATA.some(t => t.id === tabId)) return;
+      activeTabId = tabId;
+      localStorage.setItem("hogwarts_active_tab", activeTabId);
+      renderTabs();
+      renderCards();
+
+      const panel = document.getElementById("tabContentPanel");
+      if (panel) {
+        panel.style.animation = "none";
+        panel.offsetHeight; // force reflow
+        panel.style.animation = "fadeSlideIn 0.2s ease";
+      }
+    }
+
+    function renderTabs() {
+      const navEl = document.getElementById("tabsNavList");
+      if (!navEl) return;
+      navEl.innerHTML = "";
+
+      TABS_DATA.forEach(tab => {
+        const runningCount = tab.taskIds.reduce((acc, id) => {
+          const t = state.timers[id];
+          return acc + (t && t.isRunning ? 1 : 0);
+        }, 0);
+
+        const btn = document.createElement("button");
+        btn.className = `tab-btn ${tab.id === activeTabId ? "active" : ""}`;
+        btn.onclick = () => selectTab(tab.id);
+        btn.title = `${tab.name}: ${tab.desc}`;
+
+        const totalCount = tab.taskIds.length;
+        const badgeHtml = runningCount > 0
+          ? `<span class="tab-badge running" title="${runningCount} running">⏳ ${runningCount}</span>`
+          : `<span class="tab-badge">${totalCount}</span>`;
+
+        btn.innerHTML = `
+          <span class="tab-btn-left">
+            <span class="tab-btn-icon">${tab.icon}</span>
+            <span class="tab-btn-label">${tab.name}</span>
+          </span>
+          ${badgeHtml}
+        `;
+        navEl.appendChild(btn);
+      });
+    }
+
+    // Render Cards with Harry Potter aesthetic for Active Tab in 3-Column Condensed Grid
     function renderCards() {
       const listEl = document.getElementById("timerList");
-      listEl.innerHTML = "";
+      const headerEl = document.getElementById("tabPanelHeader");
+      const activeTab = TABS_DATA.find(t => t.id === activeTabId) || TABS_DATA[0];
 
-      // 1. CAPTURE TIME CST QUARTER-HOUR CLOCK (Slot 1 in 3-Column Grid)
-      const captureCard = document.createElement("div");
-      captureCard.id = "card-capture-time";
-      captureCard.className = "timer-card running";
-      captureCard.style.borderColor = "rgba(212, 175, 55, 0.7)";
-      captureCard.style.boxShadow = "0 4px 18px rgba(0, 0, 0, 0.6), inset 0 0 12px rgba(212, 175, 55, 0.08)";
-
-      captureCard.innerHTML = `
-        <div class="progress-bar-bg">
-          <div class="progress-bar-fill" id="progress-capture-time" style="background: linear-gradient(90deg, #b8860b, #d4af37, #f7d070);"></div>
-        </div>
-
-        <div class="card-row-top">
-          <div class="task-meta-compact">
-            <div class="task-icon-orb" style="border-color: #f7d070; box-shadow: 0 0 10px rgba(212, 175, 55, 0.4); font-size: 20px;">⏰</div>
-            <div class="task-info-compact">
-              <div class="task-name-compact" style="color: #f7d070; letter-spacing: 0.8px;">CAPTURE TIME</div>
-              <div class="task-badges-row">
-                <span class="badge-duration" style="border-color: #d4af37; color: #f7d070; background: rgba(212, 175, 55, 0.1);">15M CST</span>
-                <span class="badge-status running" id="status-badge-capture-time" style="background: rgba(212, 175, 55, 0.15); border-color: #d4af37; color: #f7d070;">
-                  🕒 CST Clock
-                </span>
-              </div>
-            </div>
-          </div>
-          <div style="text-align: right; flex-shrink: 0;">
-            <div class="timer-display" id="display-capture-time" style="color: #f7d070; text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);">
-              --:--
-            </div>
-            <div id="cst-clock-sub" style="font-family: var(--font-mono); font-size: 10px; color: var(--parchment-muted); margin-top: 2px;">
-              --:--:-- CST
-            </div>
-          </div>
-        </div>
-
-        <div class="command-preview" id="capture-cst-preview" title="Central Standard Time (Chicago)">Next: --:-- -- CST &nbsp;•&nbsp; Chicago Time</div>
-
-        <div class="card-actions-row">
-          <a class="btn btn-quick btn-quick-compact" href="${CAPTURE_DISCORD_URI}" style="text-decoration: none;" title="Open Capture Channel in Discord Desktop App">
-            <span>⚡</span> Open Capture
-          </a>
-          <div class="btn-icon-group">
-            <a class="btn btn-discord btn-compact" href="${CAPTURE_DISCORD_URI}" title="Open Discord Channel">
+      if (headerEl) {
+        const channelLinkHtml = activeTab.channelId
+          ? `<a class="btn btn-discord btn-compact" href="${getDiscordUri(activeTab.channelId)}" title="Open #${activeTab.name} Channel in Discord" style="padding: 7px 12px; font-size: 12px;">
               <svg width="14" height="11" viewBox="0 0 127.14 96.36" fill="currentColor">
                 <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,45.91,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,45.91,96.12,53,91.08,65.69,84.69,65.69Z"/>
               </svg>
-            </a>
-          </div>
-        </div>
-      `;
-      listEl.appendChild(captureCard);
+              <span>Open #${activeTab.name}</span>
+            </a>`
+          : `<a class="btn btn-discord btn-compact" href="discord://discord.com/channels/${SERVER_ID}" title="Open Hogwarts Academy Discord Server" style="padding: 7px 12px; font-size: 12px;">
+              <svg width="14" height="11" viewBox="0 0 127.14 96.36" fill="currentColor">
+                <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,45.91,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,45.91,96.12,53,91.08,65.69,84.69,65.69Z"/>
+              </svg>
+              <span>Hogwarts Discord</span>
+            </a>`;
 
-      // 2. STANDARD TASKS
-      TASKS_DATA.forEach(task => {
-        const timer = state.timers[task.id];
+        headerEl.innerHTML = `
+          <div class="tab-panel-title-group">
+            <div class="tab-panel-icon">${activeTab.icon}</div>
+            <div>
+              <div class="tab-panel-title">${activeTab.name}</div>
+              <div class="tab-panel-desc">${activeTab.desc}</div>
+            </div>
+          </div>
+          <div class="tab-panel-actions">
+            ${channelLinkHtml}
+          </div>
+        `;
+      }
+
+      listEl.innerHTML = "";
+
+      // 1. CAPTURE TIME CST QUARTER-HOUR CLOCK (Shown in Activities tab)
+      if (activeTab.includeCaptureClock) {
+        const captureCard = document.createElement("div");
+        captureCard.id = "card-capture-time";
+        captureCard.className = "timer-card running";
+        captureCard.style.borderColor = "rgba(212, 175, 55, 0.7)";
+        captureCard.style.boxShadow = "0 4px 18px rgba(0, 0, 0, 0.6), inset 0 0 12px rgba(212, 175, 55, 0.08)";
+
+        captureCard.innerHTML = `
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progress-capture-time" style="background: linear-gradient(90deg, #b8860b, #d4af37, #f7d070);"></div>
+          </div>
+
+          <div class="card-row-top">
+            <div class="task-meta-compact">
+              <div class="task-icon-orb" style="border-color: #f7d070; box-shadow: 0 0 10px rgba(212, 175, 55, 0.4); font-size: 20px;">⏰</div>
+              <div class="task-info-compact">
+                <div class="task-name-compact" style="color: #f7d070; letter-spacing: 0.8px;">CAPTURE TIME</div>
+                <div class="task-badges-row">
+                  <span class="badge-duration" style="border-color: #d4af37; color: #f7d070; background: rgba(212, 175, 55, 0.1);">15M CST</span>
+                  <span class="badge-status running" id="status-badge-capture-time" style="background: rgba(212, 175, 55, 0.15); border-color: #d4af37; color: #f7d070;">
+                    🕒 CST Clock
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div style="text-align: right; flex-shrink: 0;">
+              <div class="timer-display" id="display-capture-time" style="color: #f7d070; text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);">
+                --:--
+              </div>
+              <div id="cst-clock-sub" style="font-family: var(--font-mono); font-size: 10px; color: var(--parchment-muted); margin-top: 2px;">
+                --:--:-- CST
+              </div>
+            </div>
+          </div>
+
+          <div class="command-preview" id="capture-cst-preview" title="Central Standard Time (Chicago)">Next: --:-- -- CST &nbsp;•&nbsp; Chicago Time</div>
+
+          <div class="card-actions-row">
+            <a class="btn btn-quick btn-quick-compact" href="${CAPTURE_DISCORD_URI}" style="text-decoration: none;" title="Open Capture Channel in Discord Desktop App">
+              <span>⚡</span> Open Capture
+            </a>
+            <div class="btn-icon-group">
+              <a class="btn btn-discord btn-compact" href="${CAPTURE_DISCORD_URI}" title="Open Discord Channel">
+                <svg width="14" height="11" viewBox="0 0 127.14 96.36" fill="currentColor">
+                  <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,45.91,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,45.91,96.12,53,91.08,65.69,84.69,65.69Z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        `;
+        listEl.appendChild(captureCard);
+      }
+
+      // 2. TASKS FOR THIS TAB
+      activeTab.taskIds.forEach(taskId => {
+        const task = TASKS_DATA.find(t => t.id === taskId);
+        if (!task) return;
+
         const card = document.createElement("div");
         card.id = `card-${task.id}`;
+
+        if (task.noTimer) {
+          card.className = "timer-card";
+          card.innerHTML = `
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" style="width: 100%; background: linear-gradient(90deg, rgba(212,175,55,0.35), rgba(249,226,149,0.55));"></div>
+            </div>
+
+            <div class="card-row-top">
+              <div class="task-meta-compact">
+                <div class="task-icon-orb">${task.icon}</div>
+                <div class="task-info-compact">
+                  <div class="task-name-compact">${task.name}</div>
+                  <div class="task-badges-row">
+                    <span class="badge-duration">NO TIMER</span>
+                    <span class="badge-status ready">INSTANT</span>
+                  </div>
+                </div>
+              </div>
+              <div class="timer-display" style="font-size: 15px; color: var(--gold-burnished); letter-spacing: 0.5px;">
+                ⚡ Cast
+              </div>
+            </div>
+
+            <div class="command-preview" title="Incantation to copy">${task.command}</div>
+
+            <div class="card-actions-row">
+              <button class="btn btn-quick btn-quick-compact" onclick="copyAndOpenDiscord('${task.id}')" title="1-Click: Copy incantation & fly to Discord">
+                <span>⚡</span> Copy & Open
+              </button>
+
+              <div class="btn-icon-group">
+                <button class="btn btn-copy btn-compact" id="btn-copy-${task.id}" onclick="copyCommand('${task.id}', '${task.command.replace(/'/g, "\\'")}')" title="Copy Incantation Only">📋</button>
+                <a class="btn btn-discord btn-compact" href="${getDiscordUri(task.channelId)}" title="Open in Discord Desktop Client">
+                  <svg width="14" height="11" viewBox="0 0 127.14 96.36" fill="currentColor">
+                    <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,45.91,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,45.91,96.12,53,91.08,65.69,84.69,65.69Z"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          `;
+          listEl.appendChild(card);
+          return;
+        }
+
+        const timer = state.timers[task.id];
         card.className = `timer-card ${timer.isRunning ? 'running' : ''}`;
 
         const isReady = !timer.isRunning && timer.remainingSec === task.durationSec;
@@ -1389,61 +1988,63 @@
         listEl.appendChild(card);
       });
 
-      // 3. HOGWARTS COMMAND HUB / PORTAL (Slot 12 for a balanced 3x4 Grid)
-      const hubCard = document.createElement("div");
-      hubCard.id = "card-hogwarts-hub";
-      hubCard.className = "timer-card";
-      hubCard.style.borderColor = "rgba(212, 175, 55, 0.45)";
-      hubCard.style.background = "linear-gradient(135deg, rgba(28, 20, 14, 0.95), rgba(16, 12, 9, 0.98))";
+      // 3. HOGWARTS COMMAND HUB / PORTAL (Slot 12 in Activities tab for a balanced 3x4 Grid)
+      if (activeTab.id === "activities") {
+        const hubCard = document.createElement("div");
+        hubCard.id = "card-hogwarts-hub";
+        hubCard.className = "timer-card";
+        hubCard.style.borderColor = "rgba(212, 175, 55, 0.45)";
+        hubCard.style.background = "linear-gradient(135deg, rgba(28, 20, 14, 0.95), rgba(16, 12, 9, 0.98))";
 
-      hubCard.innerHTML = `
-        <div class="progress-bar-bg">
-          <div class="progress-bar-fill" style="width: 100%; background: linear-gradient(90deg, #d4af37, #f7d070);"></div>
-        </div>
+        hubCard.innerHTML = `
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" style="width: 100%; background: linear-gradient(90deg, #d4af37, #f7d070);"></div>
+          </div>
 
-        <div class="card-row-top">
-          <div class="task-meta-compact">
-            <div class="task-icon-orb" style="border-color: var(--gold-primary); font-size: 20px;">⚡</div>
-            <div class="task-info-compact">
-              <div class="task-name-compact" style="color: var(--gold-bright); letter-spacing: 0.8px;">HOGWARTS REALM</div>
-              <div class="task-badges-row">
-                <span class="badge-duration" style="background: rgba(212, 175, 55, 0.15); border-color: var(--gold-burnished); color: var(--gold-bright);">10 TASKS</span>
-                <span class="badge-status ready">ACTIVE</span>
+          <div class="card-row-top">
+            <div class="task-meta-compact">
+              <div class="task-icon-orb" style="border-color: var(--gold-primary); font-size: 20px;">⚡</div>
+              <div class="task-info-compact">
+                <div class="task-name-compact" style="color: var(--gold-bright); letter-spacing: 0.8px;">HOGWARTS REALM</div>
+                <div class="task-badges-row">
+                  <span class="badge-duration" style="background: rgba(212, 175, 55, 0.15); border-color: var(--gold-burnished); color: var(--gold-bright);">10 TIMERS</span>
+                  <span class="badge-status ready">ACTIVE</span>
+                </div>
+              </div>
+            </div>
+            <div style="text-align: right; flex-shrink: 0;">
+              <div style="font-family: var(--font-heading); font-size: 13px; color: var(--gold-light); font-weight: 700;">
+                🏰 ACADEMY
+              </div>
+              <div style="font-family: var(--font-mono); font-size: 10px; color: var(--parchment-muted); margin-top: 2px;">
+                Floo Network
               </div>
             </div>
           </div>
-          <div style="text-align: right; flex-shrink: 0;">
-            <div style="font-family: var(--font-heading); font-size: 13px; color: var(--gold-light); font-weight: 700;">
-              🏰 ACADEMY
-            </div>
-            <div style="font-family: var(--font-mono); font-size: 10px; color: var(--parchment-muted); margin-top: 2px;">
-              Floo Network
-            </div>
+
+          <div class="command-preview" style="color: var(--gold-light); display: flex; align-items: center; justify-content: space-between;">
+            <span>🔥 Cloud Sync: Cross-Device Active</span>
+            <span style="color: var(--parchment-muted); font-size: 10px;">CST Chicago</span>
           </div>
-        </div>
 
-        <div class="command-preview" style="color: var(--gold-light); display: flex; align-items: center; justify-content: space-between;">
-          <span>🔥 Cloud Sync: Cross-Device Active</span>
-          <span style="color: var(--parchment-muted); font-size: 10px;">CST Chicago</span>
-        </div>
-
-        <div class="card-actions-row">
-          <button class="btn btn-quick btn-quick-compact" onclick="openSyncModal()" style="font-size: 11.5px; padding: 6px 10px;" title="Open Floo Network Sync Settings">
-            <span>🔥</span> Floo Sync
-          </button>
-          <div class="btn-icon-group">
-            <button class="btn btn-pause btn-compact" onclick="toggleSound()" title="Toggle Sound">
-              <span>🔊</span>
+          <div class="card-actions-row">
+            <button class="btn btn-quick btn-quick-compact" onclick="openSyncModal()" style="font-size: 11.5px; padding: 6px 10px;" title="Open Floo Network Sync Settings">
+              <span>🔥</span> Floo Sync
             </button>
-            <a class="btn btn-discord btn-compact" href="discord://discord.com/channels/${SERVER_ID}" title="Open Hogwarts Discord">
-              <svg width="14" height="11" viewBox="0 0 127.14 96.36" fill="currentColor">
-                <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,45.91,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,45.91,96.12,53,91.08,65.69,84.69,65.69Z"/>
-              </svg>
-            </a>
+            <div class="btn-icon-group">
+              <button class="btn btn-pause btn-compact" onclick="toggleSound()" title="Toggle Sound">
+                <span>🔊</span>
+              </button>
+              <a class="btn btn-discord btn-compact" href="discord://discord.com/channels/${SERVER_ID}" title="Open Hogwarts Discord">
+                <svg width="14" height="11" viewBox="0 0 127.14 96.36" fill="currentColor">
+                  <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,45.91,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,45.91,96.12,53,91.08,65.69,84.69,65.69Z"/>
+                </svg>
+              </a>
+            </div>
           </div>
-        </div>
-      `;
-      listEl.appendChild(hubCard);
+        `;
+        listEl.appendChild(hubCard);
+      }
 
       applyViewMode();
       updateCaptureClock();
@@ -1453,7 +2054,7 @@
     function startTimer(taskId) {
       const task = TASKS_DATA.find(t => t.id === taskId);
       const timer = state.timers[taskId];
-      if (!timer || !task) return;
+      if (!timer || !task || task.noTimer) return;
 
       if (timer.remainingSec <= 0) {
         timer.remainingSec = task.durationSec;
@@ -1462,6 +2063,7 @@
       timer.isRunning = true;
       timer.targetEndTime = Date.now() + (timer.remainingSec * 1000);
       saveState();
+      renderTabs();
       renderCards();
       showToast(`✨ Time-Turner active: ${task.name}`);
       broadcastFlooUpdate("start", taskId);
@@ -1478,6 +2080,7 @@
       timer.isRunning = false;
       timer.targetEndTime = null;
       saveState();
+      renderTabs();
       renderCards();
       broadcastFlooUpdate("pause", taskId);
     }
@@ -1485,12 +2088,13 @@
     function resetTimer(taskId) {
       const task = TASKS_DATA.find(t => t.id === taskId);
       const timer = state.timers[taskId];
-      if (!timer || !task) return;
+      if (!timer || !task || task.noTimer) return;
 
       timer.isRunning = false;
       timer.remainingSec = task.durationSec;
       timer.targetEndTime = null;
       saveState();
+      renderTabs();
       renderCards();
       showToast(`🔄 Reset ${task.name} to ${formatDurationLabel(task.durationSec)}`);
       broadcastFlooUpdate("reset", taskId);
@@ -1505,6 +2109,7 @@
       updateCaptureClock();
 
       TASKS_DATA.forEach(task => {
+        if (task.noTimer) return;
         const timer = state.timers[task.id];
         if (!timer || !timer.isRunning) return;
 
@@ -1520,6 +2125,7 @@
           stateChanged = true;
 
           triggerFinishedAlert(task);
+          renderTabs();
           renderCards();
         } else {
           timer.remainingSec = leftSec;
@@ -2015,6 +2621,7 @@
       }
 
       saveState();
+      renderTabs();
       renderCards();
       // Silently syncs state in background without spawning toast notifications
     }
@@ -2088,6 +2695,7 @@
     // Initialize application
     window.addEventListener("DOMContentLoaded", () => {
       loadState();
+      renderTabs();
       renderCards();
       updateNotificationButtonState();
       initMagicalParticles();

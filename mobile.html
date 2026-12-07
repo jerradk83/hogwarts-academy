@@ -143,6 +143,58 @@
       box-shadow: 0 0 10px rgba(249, 226, 149, 0.3);
     }
 
+    /* Mobile Scrollable Tab Strip */
+    .mobile-tabs-bar {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 4px 2px 10px;
+      margin-bottom: 10px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .mobile-tabs-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .m-tab-btn {
+      flex-shrink: 0;
+      background: rgba(25, 19, 14, 0.92);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: var(--parchment-muted);
+      font-family: var(--font-heading);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .m-tab-btn.active {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.28), rgba(140, 111, 26, 0.35));
+      border-color: var(--gold-light);
+      color: var(--gold-bright);
+      box-shadow: 0 0 12px rgba(249, 226, 149, 0.28);
+    }
+
+    .m-tab-badge {
+      font-size: 9.5px;
+      padding: 1px 5px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--parchment-muted);
+    }
+
+    .m-tab-badge.running {
+      background: rgba(212, 175, 55, 0.3);
+      color: var(--gold-bright);
+    }
+
     /* Timer Cards */
     .timer-list {
       display: flex;
@@ -534,6 +586,9 @@
       </div>
     </header>
 
+    <!-- Scrollable Chapter Tabs -->
+    <nav class="mobile-tabs-bar" id="mobileTabsBar" aria-label="Hogwarts Tabs"></nav>
+
     <!-- Cards List -->
     <main class="timer-list" id="timerList"></main>
 
@@ -613,6 +668,83 @@
     const CAPTURE_CHANNEL_ID = "1566456160368730213";
     const CAPTURE_DISCORD_URI = `discord://discord.com/channels/${SERVER_ID}/${CAPTURE_CHANNEL_ID}`;
 
+    const TABS_DATA = [
+      {
+        id: "activities",
+        name: "Activities",
+        icon: "⚡",
+        channelId: null,
+        includeCaptureClock: true,
+        taskIds: [
+          "explore", "work", "pet_treat", "career_work", "harvest_mandrake",
+          "beast_train", "beast_feed", "quidditch", "divination", "riddle"
+        ]
+      },
+      {
+        id: "daily",
+        name: "Daily",
+        icon: "☀️",
+        channelId: "1566456138067738849",
+        taskIds: ["daily", "quests", "questclaim"]
+      },
+      {
+        id: "creatures",
+        name: "Creatures",
+        icon: "🐉",
+        channelId: "1566456160368730213",
+        taskIds: ["beast_feed", "beast_train"]
+      },
+      {
+        id: "quidditch",
+        name: "Quidditch",
+        icon: "🧹",
+        channelId: "1566456162906542130",
+        taskIds: ["quidditch"]
+      },
+      {
+        id: "classroom",
+        name: "Classroom",
+        icon: "📚",
+        channelId: "1566456166177837126",
+        taskIds: ["lesson", "runes", "teach"]
+      },
+      {
+        id: "riddle",
+        name: "Riddle",
+        icon: "🧩",
+        channelId: "1566456166177837126",
+        taskIds: ["riddle", "hidden", "divination"]
+      },
+      {
+        id: "forest",
+        name: "Forest",
+        icon: "🌲",
+        channelId: "1566456169814560918",
+        taskIds: ["explore", "harvest_mandrake"]
+      },
+      {
+        id: "secret_quest",
+        name: "Secret Quest",
+        icon: "🗝️",
+        channelId: "1566456171018190989",
+        taskIds: ["story", "secret"]
+      },
+      {
+        id: "event",
+        name: "Event",
+        icon: "🎉",
+        channelId: "1566456172150661170",
+        taskIds: ["event_status", "event_play", "boss_attack"]
+      },
+      {
+        id: "great_hall",
+        name: "Great Hall",
+        icon: "🏰",
+        channelId: "1566456173505552414",
+        taskIds: ["work", "career_talent"]
+      }
+    ];
+
     const TASKS_DATA = [
       {
         id: "explore",
@@ -628,7 +760,7 @@
         icon: "📜",
         durationSec: 1800,
         command: "/work",
-        channelId: "1566456138067738849"
+        channelId: "1566456173505552414"
       },
       {
         id: "pet_treat",
@@ -652,7 +784,7 @@
         icon: "🪴",
         durationSec: 7200,
         command: "/harvest",
-        channelId: "1566456143851692143"
+        channelId: "1566456169814560918"
       },
       {
         id: "beast_train",
@@ -660,7 +792,7 @@
         icon: "🎯",
         durationSec: 14400,
         command: "/beast train",
-        channelId: "1566456143851692143"
+        channelId: "1566456160368730213"
       },
       {
         id: "beast_feed",
@@ -668,7 +800,7 @@
         icon: "🥩",
         durationSec: 21600,
         command: "/beast feed",
-        channelId: "1566456143851692143"
+        channelId: "1566456160368730213"
       },
       {
         id: "quidditch",
@@ -684,7 +816,7 @@
         icon: "🔮",
         durationSec: 14400,
         command: "/divination",
-        channelId: "1566456167150915700"
+        channelId: "1566456166177837126"
       },
       {
         id: "riddle",
@@ -692,9 +824,122 @@
         icon: "🧩",
         durationSec: 240,
         command: "/riddle",
-        channelId: "1566456167150915700"
+        channelId: "1566456166177837126"
+      },
+      {
+        id: "daily",
+        name: "DAILY",
+        icon: "☀️",
+        durationSec: 86400,
+        command: "/daily",
+        channelId: "1566456138067738849"
+      },
+      {
+        id: "quests",
+        name: "QUESTS",
+        icon: "📋",
+        durationSec: 86400,
+        command: "/quests",
+        channelId: "1566456138067738849"
+      },
+      {
+        id: "questclaim",
+        name: "QUEST CLAIM",
+        icon: "🏆",
+        durationSec: 86400,
+        command: "/questclaim",
+        channelId: "1566456138067738849"
+      },
+      {
+        id: "lesson",
+        name: "LESSON",
+        icon: "📖",
+        durationSec: 120,
+        command: "/lesson",
+        channelId: "1566456166177837126"
+      },
+      {
+        id: "runes",
+        name: "RUNES",
+        icon: "🪨",
+        durationSec: 240,
+        command: "/runes",
+        channelId: "1566456166177837126"
+      },
+      {
+        id: "teach",
+        name: "TEACH",
+        icon: "🎓",
+        durationSec: 3600,
+        command: "/teach",
+        channelId: "1566456166177837126"
+      },
+      {
+        id: "hidden",
+        name: "HIDDEN",
+        icon: "🕯️",
+        durationSec: 240,
+        command: "/hidden",
+        channelId: "1566456166177837126"
+      },
+      {
+        id: "story",
+        name: "STORY",
+        icon: "📜",
+        durationSec: 300,
+        command: "/story",
+        channelId: "1566456171018190989"
+      },
+      {
+        id: "secret",
+        name: "SECRET",
+        icon: "👁️",
+        durationSec: 0,
+        noTimer: true,
+        command: "/secret",
+        channelId: "1566456171018190989"
+      },
+      {
+        id: "event_status",
+        name: "EVENT STATUS",
+        icon: "📊",
+        durationSec: 0,
+        noTimer: true,
+        command: "/event status",
+        channelId: "1566456172150661170"
+      },
+      {
+        id: "event_play",
+        name: "EVENT PLAY",
+        icon: "🎮",
+        durationSec: 0,
+        noTimer: true,
+        command: "/event play",
+        channelId: "1566456172150661170"
+      },
+      {
+        id: "boss_attack",
+        name: "BOSS ATTACK",
+        icon: "⚔️",
+        durationSec: 0,
+        noTimer: true,
+        command: "/boss attack",
+        channelId: "1566456172150661170"
+      },
+      {
+        id: "career_talent",
+        name: "CAREER TALENT",
+        icon: "🌟",
+        durationSec: 7200,
+        command: "/career talent",
+        channelId: "1566456173505552414"
       }
     ];
+
+    let activeTabId = localStorage.getItem("hogwarts_mobile_active_tab") || "activities";
+    if (!TABS_DATA.some(t => t.id === activeTabId)) {
+      activeTabId = "activities";
+    }
 
     let state = {
       soundEnabled: true,
@@ -719,6 +964,7 @@
       }
 
       TASKS_DATA.forEach(task => {
+        if (task.noTimer) return;
         if (!state.timers[task.id]) {
           state.timers[task.id] = {
             isRunning: false,
@@ -910,61 +1156,136 @@
       document.getElementById("alertModal").classList.add("active");
     }
 
+    function selectTab(tabId) {
+      if (!TABS_DATA.some(t => t.id === tabId)) return;
+      activeTabId = tabId;
+      localStorage.setItem("hogwarts_mobile_active_tab", activeTabId);
+      renderTabs();
+      renderCards();
+    }
+
+    function renderTabs() {
+      const bar = document.getElementById("mobileTabsBar");
+      if (!bar) return;
+      bar.innerHTML = "";
+
+      TABS_DATA.forEach(tab => {
+        const runningCount = tab.taskIds.reduce((acc, id) => {
+          const t = state.timers[id];
+          return acc + (t && t.isRunning ? 1 : 0);
+        }, 0);
+
+        const btn = document.createElement("button");
+        btn.className = `m-tab-btn ${tab.id === activeTabId ? "active" : ""}`;
+        btn.onclick = () => selectTab(tab.id);
+
+        const badge = runningCount > 0
+          ? `<span class="m-tab-badge running">⏳ ${runningCount}</span>`
+          : `<span class="m-tab-badge">${tab.taskIds.length}</span>`;
+
+        btn.innerHTML = `<span>${tab.icon}</span><span>${tab.name}</span>${badge}`;
+        bar.appendChild(btn);
+      });
+    }
+
     function renderCards() {
       const listEl = document.getElementById("timerList");
       listEl.innerHTML = "";
+      const activeTab = TABS_DATA.find(t => t.id === activeTabId) || TABS_DATA[0];
 
-      // 1. CAPTURE TIME CST QUARTER-HOUR CLOCK (Placed directly above Explore)
-      const captureCard = document.createElement("div");
-      captureCard.id = "card-capture-time";
-      captureCard.className = "mobile-card running";
-      captureCard.style.borderColor = "rgba(212, 175, 55, 0.6)";
-      captureCard.style.boxShadow = "0 4px 15px rgba(0, 0, 0, 0.5), inset 0 0 10px rgba(212, 175, 55, 0.08)";
+      // 1. CAPTURE TIME CST QUARTER-HOUR CLOCK (Shown in Activities tab)
+      if (activeTab.includeCaptureClock) {
+        const captureCard = document.createElement("div");
+        captureCard.id = "card-capture-time";
+        captureCard.className = "mobile-card running";
+        captureCard.style.borderColor = "rgba(212, 175, 55, 0.6)";
+        captureCard.style.boxShadow = "0 4px 15px rgba(0, 0, 0, 0.5), inset 0 0 10px rgba(212, 175, 55, 0.08)";
 
-      captureCard.innerHTML = `
-        <div class="progress-bar-bg">
-          <div class="progress-bar-fill" id="progress-capture-time" style="background: linear-gradient(90deg, #b8860b, #d4af37, #f7d070);"></div>
-        </div>
+        captureCard.innerHTML = `
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progress-capture-time" style="background: linear-gradient(90deg, #b8860b, #d4af37, #f7d070);"></div>
+          </div>
 
-        <div class="card-top">
-          <div class="card-title-group">
-            <div class="card-orb" style="border-color: #f7d070; box-shadow: 0 0 10px rgba(212, 175, 55, 0.4); font-size: 20px;">⏰</div>
-            <div class="card-titles">
-              <div class="task-name" style="color: #f7d070; letter-spacing: 1.5px;">CAPTURE TIME</div>
-              <div class="task-sub">
-                <span class="badge-time" style="border-color: #d4af37; color: #f7d070; background: rgba(212, 175, 55, 0.1);">15M CST</span>
-                <span class="badge-status running" style="background: rgba(212, 175, 55, 0.15); border-color: #d4af37; color: #f7d070;">
-                  🕒 CST Clock
-                </span>
+          <div class="card-top">
+            <div class="card-title-group">
+              <div class="card-orb" style="border-color: #f7d070; box-shadow: 0 0 10px rgba(212, 175, 55, 0.4); font-size: 20px;">⏰</div>
+              <div class="card-titles">
+                <div class="task-name" style="color: #f7d070; letter-spacing: 1.5px;">CAPTURE TIME</div>
+                <div class="task-sub">
+                  <span class="badge-time" style="border-color: #d4af37; color: #f7d070; background: rgba(212, 175, 55, 0.1);">15M CST</span>
+                  <span class="badge-status running" style="background: rgba(212, 175, 55, 0.15); border-color: #d4af37; color: #f7d070;">
+                    🕒 CST Clock
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div style="text-align: right;">
+              <div class="timer-display" id="display-capture-time" style="color: #f7d070; font-size: 22px;">
+                --:--
+              </div>
+              <div id="cst-clock-sub" style="font-family: var(--font-mono); font-size: 10px; color: var(--parchment-muted); margin-top: 2px;">
+                --:--:-- CST
               </div>
             </div>
           </div>
 
-          <div style="text-align: right;">
-            <div class="timer-display" id="display-capture-time" style="color: #f7d070; font-size: 22px;">
-              --:--
-            </div>
-            <div id="cst-clock-sub" style="font-family: var(--font-mono); font-size: 10px; color: var(--parchment-muted); margin-top: 2px;">
-              --:--:-- CST
-            </div>
+          <div class="card-command" id="capture-cst-preview">Next: --:-- -- CST • Chicago Time</div>
+
+          <div class="card-buttons">
+            <button class="btn-m btn-m-quick" onclick="openCaptureDiscordMobile()" style="flex: 1; justify-content: center; font-size: 14px;">
+              <span>⚡</span> Open Capture in Discord
+            </button>
           </div>
-        </div>
+        `;
+        listEl.appendChild(captureCard);
+      }
 
-        <div class="card-command" id="capture-cst-preview">Next: --:-- -- CST • Chicago Time</div>
+      // 2. TASKS FOR ACTIVE TAB
+      activeTab.taskIds.forEach(taskId => {
+        const task = TASKS_DATA.find(t => t.id === taskId);
+        if (!task) return;
 
-        <div class="card-buttons">
-          <button class="btn-m btn-m-quick" onclick="openCaptureDiscordMobile()" style="flex: 1; justify-content: center; font-size: 14px;">
-            <span>⚡</span> Open Capture in Discord
-          </button>
-        </div>
-      `;
-      listEl.appendChild(captureCard);
-
-      // 2. STANDARD TASKS
-      TASKS_DATA.forEach(task => {
-        const timer = state.timers[task.id];
         const card = document.createElement("div");
         card.id = `card-${task.id}`;
+
+        if (task.noTimer) {
+          card.className = "mobile-card";
+          card.innerHTML = `
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" style="width: 100%; background: linear-gradient(90deg, rgba(212,175,55,0.35), rgba(249,226,149,0.55));"></div>
+            </div>
+
+            <div class="card-top">
+              <div class="card-title-group">
+                <div class="card-orb">${task.icon}</div>
+                <div class="card-titles">
+                  <div class="task-name">${task.name}</div>
+                  <div class="task-sub">
+                    <span class="badge-time">NO TIMER</span>
+                    <span class="badge-status ready">INSTANT</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="timer-display" style="font-size: 15px; color: var(--gold);">
+                ⚡ Cast
+              </div>
+            </div>
+
+            <div class="card-command">${task.command}</div>
+
+            <div class="card-buttons" style="grid-template-columns: 1fr;">
+              <button class="btn-m btn-m-quick" onclick="copyAndOpenDiscordMobile('${task.id}')">
+                <span>⚡</span> Copy & Open in Discord
+              </button>
+            </div>
+          `;
+          listEl.appendChild(card);
+          return;
+        }
+
+        const timer = state.timers[task.id];
         card.className = `mobile-card ${timer.isRunning ? 'running' : ''}`;
 
         const isReady = !timer.isRunning && timer.remainingSec === task.durationSec;
@@ -1030,7 +1351,7 @@
       unlockAudioContext();
       const task = TASKS_DATA.find(t => t.id === taskId);
       const timer = state.timers[taskId];
-      if (!timer || !task) return;
+      if (!timer || !task || task.noTimer) return;
 
       if (timer.remainingSec <= 0) {
         timer.remainingSec = task.durationSec;
@@ -1039,6 +1360,7 @@
       timer.isRunning = true;
       timer.targetEndTime = Date.now() + (timer.remainingSec * 1000);
       saveState();
+      renderTabs();
       renderCards();
       triggerHaptic();
       showToast(`✨ Time-Turner active: ${task.name}`);
@@ -1056,6 +1378,7 @@
       timer.isRunning = false;
       timer.targetEndTime = null;
       saveState();
+      renderTabs();
       renderCards();
       triggerHaptic();
       broadcastFlooUpdate("pause", taskId);
@@ -1064,12 +1387,13 @@
     function resetTimer(taskId) {
       const task = TASKS_DATA.find(t => t.id === taskId);
       const timer = state.timers[taskId];
-      if (!timer || !task) return;
+      if (!timer || !task || task.noTimer) return;
 
       timer.isRunning = false;
       timer.remainingSec = task.durationSec;
       timer.targetEndTime = null;
       saveState();
+      renderTabs();
       renderCards();
       triggerHaptic();
       showToast(`🔄 Reset ${task.name}`);
@@ -1109,6 +1433,7 @@
       updateCaptureClock();
 
       TASKS_DATA.forEach(task => {
+        if (task.noTimer) return;
         const timer = state.timers[task.id];
         if (!timer || !timer.isRunning) return;
 
@@ -1122,6 +1447,7 @@
           stateChanged = true;
 
           triggerFinishedAlert(task);
+          renderTabs();
           renderCards();
         } else {
           timer.remainingSec = leftSec;
@@ -1339,6 +1665,7 @@
       }
 
       saveState();
+      renderTabs();
       renderCards();
       // Silently syncs state in background without spawning toast notifications
     }
@@ -1567,6 +1894,7 @@
 
     window.addEventListener("DOMContentLoaded", () => {
       loadState();
+      renderTabs();
       renderCards();
       initFlooSync();
     });

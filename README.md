@@ -10,28 +10,28 @@ A dedicated cooldown timer and event clock widget built specifically for the **H
 
 ## ⚡ Features & How It Works
 
-1. **⊞ Condensed 3-Column Grid Table & View Switcher:**
-   - **3 Columns Across × Rows Down:** Re-worked desktop layout into a balanced, condensed 3-column table grid that fits your tasks on-screen with minimal scrolling.
-   - **View Toggle:** Easily switch between **⊞ 3-Column Grid** and **☰ Compact Table** view right from the top control bar.
-   - **Optimized Density:** Compact cards featuring task icon, name, duration badge, live CST/countdown timer, monospace command preview, 1-click **⚡ Copy & Open**, start/pause, reset, copy, and direct Discord link.
+1. **📚 Left-Hand Spellbook Tabs & Side Panel Workspace:**
+   - **Left Sidebar Navigation:** Click any chapter tab on the left (**Activities**, **Daily**, **Creatures**, **Quidditch**, **Classroom**, **Riddle**, **Forest**, **Secret Quest**, **Event**, **Great Hall**) to open its tasks and timers in the main screen on the right.
+   - **Live Tab Badges & Capture Tracker:** Each tab displays active running timers (`⏳`) and the sidebar pins a live **⏰ CAPTURE** CST countdown.
+   - **Condensed 3-Column Grid Table & View Switcher:** Easily switch between **⊞ 3-Column Grid** and **☰ Compact Table** view right from the top control bar.
 
 2. **⏰ CAPTURE TIME (CST Quarter-Hour Clock):**
-   - Positioned directly above **EXPLORE** as a dedicated real-time clock.
+   - Positioned in **Activities** (plus a live sidebar countdown across all tabs).
    - Accurately tracks **Central Standard Time (CST) - Chicago** (`America/Chicago`).
    - Counts down to every 15-minute mark of the hour (`:00`, `:15`, `:30`, `:45`, e.g., 1:00 PM, 1:15 PM, 1:30 PM, 1:45 PM).
    - At every quarter-hour strike, sounds a magical chime, triggers an alert popup, and displays a direct button to the **Capture** channel on Discord (Server: `1566057824159793233`, Channel: `1566456160368730213`).
 
-2. **Precision Cooldown Timers:**
-   - **EXPLORE:** `3 minutes` (`/explore location:Chamber of Secrets`)
-   - **WORK:** `30 minutes` (`/work`)
-   - **PET TREAT:** `2 hours` (`/pet-feed`)
-   - **CAREER WORK:** `2 hours` (`/career work`)
-   - **HARVEST MANDRAKE:** `2 hours` (`/harvest`)
-   - **BEAST TRAIN:** `4 hours` (`/beast train`)
-   - **BEAST FEED:** `6 hours` (`/beast feed`)
-   - **QUIDDITCH:** `5 minutes` (`/quidditch`)
-   - **DIVINATION:** `4 hours` (`/divination`)
-   - **RIDDLE:** `4 minutes` (`/riddle`)
+3. **Organized Tabs & Channels (Server `1566057824159793233`):**
+   - **⚡ Activities:** All current cooldown timers (`EXPLORE`, `WORK`, `PET TREAT`, `CAREER WORK`, `HARVEST MANDRAKE`, `BEAST TRAIN`, `BEAST FEED`, `QUIDDITCH`, `DIVINATION`, `RIDDLE`) + Capture Clock.
+   - **☀️ Daily (`1566456138067738849`):** `/daily` (24h), `/quests` (24h), `/questclaim` (24h)
+   - **🐉 Creatures (`1566456160368730213`):** `/beast feed` (6h), `/beast train` (4h)
+   - **🧹 Quidditch (`1566456162906542130`):** `/quidditch` (5m)
+   - **📚 Classroom (`1566456166177837126`):** `/lesson` (2m), `/runes` (4m), `/teach` (1h)
+   - **🧩 Riddle (`1566456166177837126`):** `/riddle` (4m), `/hidden` (4m), `/divination` (4h)
+   - **🌲 Forest (`1566456169814560918`):** `/explore location:Chamber of Secrets` (3m), `/harvest` (2h)
+   - **🗝️ Secret Quest (`1566456171018190989`):** `/story` (5m), `/secret` (Instant / No Timer)
+   - **🎉 Event (`1566456172150661170`):** `/event status`, `/event play`, `/boss attack` (Instant / No Timer)
+   - **🏰 Great Hall (`1566456173505552414`):** `/work` (30m), `/career talent` (2h)
 
 3. **🔥 Floo Network Real-Time Cross-Device Sync:**
    - Tap or click **🔥 Floo Sync** at the top of the page.
