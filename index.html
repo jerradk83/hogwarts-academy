@@ -671,7 +671,7 @@
     }
 
     .btn-compact {
-      padding: 5px 8px;
+      padding: 6px 8px;
       font-size: 11px;
       border-radius: 6px;
       gap: 3px;
@@ -680,12 +680,11 @@
     .btn-quick-compact {
       flex: 1;
       justify-content: center;
-      padding: 6px 10px;
-      font-size: 11.5px;
+      padding: 7px 14px;
+      min-width: 125px;
+      font-size: 12px;
       font-weight: 700;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     .btn-icon-group {
@@ -704,10 +703,10 @@
 
     .timer-list.view-table .timer-card {
       display: grid;
-      grid-template-columns: 240px 1fr 90px auto;
+      grid-template-columns: minmax(295px, 340px) minmax(140px, 1fr) auto;
       align-items: center;
-      gap: 12px;
-      padding: 7px 14px;
+      gap: 14px;
+      padding: 8px 14px;
       min-height: auto;
     }
 
@@ -718,6 +717,15 @@
     .timer-list.view-table .card-actions-row {
       margin-top: 0;
       justify-content: flex-end;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .timer-list.view-table .btn-quick-compact {
+      flex: 0 0 auto;
+      min-width: 155px;
+      padding: 8px 18px;
+      font-size: 12.5px;
     }
 
     /* Standard Buttons Base */
