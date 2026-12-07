@@ -121,7 +121,7 @@
     }
 
     .house-seal:hover {
-      transform: translateY(-2px) scale(1.1);
+      border-color: var(--gold-light);
     }
 
     .house-g { background: linear-gradient(135deg, var(--gryffindor-red), #3d0000); color: var(--gryffindor-gold); }
@@ -161,12 +161,6 @@
       margin-bottom: 2px;
       display: inline-block;
       filter: drop-shadow(0 0 10px var(--gold-glow));
-      animation: floatWand 4s ease-in-out infinite alternate;
-    }
-
-    @keyframes floatWand {
-      0% { transform: translateY(0px) rotate(0deg); }
-      100% { transform: translateY(-3px) rotate(2deg); }
     }
 
     h1 {
@@ -340,7 +334,6 @@
       background: rgba(212, 175, 55, 0.12);
       border-color: rgba(212, 175, 55, 0.4);
       color: var(--parchment-light);
-      transform: translateX(2px);
     }
 
     .tab-btn.active {
@@ -396,12 +389,6 @@
       padding: 16px;
       box-shadow: 0 10px 32px rgba(0, 0, 0, 0.65), inset 0 0 24px rgba(0, 0, 0, 0.5);
       min-height: 460px;
-      animation: fadeSlideIn 0.2s ease;
-    }
-
-    @keyframes fadeSlideIn {
-      from { opacity: 0.6; transform: translateX(4px); }
-      to { opacity: 1; transform: translateX(0); }
     }
 
     .tab-panel-header {
@@ -471,11 +458,11 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 8px;
-      transition: all 0.2s ease;
       position: relative;
       overflow: hidden;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6), inset 0 0 15px rgba(0, 0, 0, 0.6);
-      min-height: 142px;
+      min-height: 136px;
+      cursor: pointer;
     }
 
     .timer-card::before {
@@ -489,7 +476,6 @@
     .timer-card:hover {
       border-color: var(--gold-light);
       box-shadow: 0 6px 22px rgba(0, 0, 0, 0.75), 0 0 16px rgba(212, 175, 55, 0.25);
-      transform: translateY(-2px);
     }
 
     .timer-card.running {
@@ -567,10 +553,9 @@
       font-weight: 700;
       letter-spacing: 0.6px;
       color: var(--gold-light);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin-bottom: 2px;
+      white-space: normal;
+      line-height: 1.25;
+      margin-bottom: 3px;
       text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
     }
 
@@ -613,7 +598,6 @@
       background: rgba(212, 175, 55, 0.22);
       color: var(--gold-bright);
       border: 1px solid var(--gold-primary);
-      animation: candleFlicker 2s infinite ease-in-out;
     }
 
     .badge-status.ready {
@@ -622,21 +606,27 @@
       border: 1px solid #2ecc71;
     }
 
-    @keyframes candleFlicker {
-      0%, 100% { opacity: 0.85; filter: drop-shadow(0 0 3px var(--gold-glow)); }
-      50% { opacity: 1; filter: drop-shadow(0 0 8px var(--gold-glow)); }
+    /* Middle Row: Time Box separated from Title + Command Preview */
+    .card-time-cmd-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .timer-display-box {
+      flex-shrink: 0;
     }
 
     .timer-display {
       font-family: var(--font-heading);
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 800;
       color: var(--gold-light);
-      text-align: right;
+      text-align: left;
       letter-spacing: 1px;
       text-shadow: 0 0 8px rgba(249, 226, 149, 0.35);
-      flex-shrink: 0;
-      min-width: 65px;
+      line-height: 1.1;
     }
 
     .timer-display.ready {
@@ -703,11 +693,20 @@
 
     .timer-list.view-table .timer-card {
       display: grid;
-      grid-template-columns: minmax(295px, 340px) minmax(140px, 1fr) auto;
+      grid-template-columns: minmax(250px, 290px) 110px minmax(140px, 1fr) auto;
       align-items: center;
       gap: 14px;
       padding: 8px 14px;
       min-height: auto;
+    }
+
+    .timer-list.view-table .card-time-cmd-row {
+      display: contents;
+    }
+
+    .timer-list.view-table .timer-display {
+      text-align: center;
+      font-size: 21px;
     }
 
     .timer-list.view-table .command-preview {
@@ -1107,7 +1106,10 @@
       <aside class="tabs-sidebar" aria-label="Hogwarts Chapters">
         <div class="sidebar-section-title">Spellbook Tabs</div>
         <a class="sidebar-capture-pill" href="discord://discord.com/channels/1566057824159793233/1566456160368730213" title="Live CST Quarter-Hour Capture Countdown — Click to Open Capture Channel">
-          <span class="sidebar-capture-label"><span>⏰</span> CAPTURE</span>
+          <div>
+            <div class="sidebar-capture-label"><span>⏰</span> CAPTURE TIME</div>
+            <div id="sidebar-capture-next" style="font-family: var(--font-mono); font-size: 10px; color: var(--parchment-muted); margin-top: 2px;">Next: --:-- CST</div>
+          </div>
           <span class="sidebar-capture-time" id="sidebar-capture-countdown">--:--</span>
         </a>
         <div id="tabsNavList" style="display: flex; flex-direction: column; gap: 5px; width: 100%;"></div>
@@ -1213,8 +1215,7 @@
         name: "Activities",
         icon: "⚡",
         channelId: null,
-        desc: "All current cooldown timers & Capture Time CST clock",
-        includeCaptureClock: true,
+        desc: "All current cooldown timers — click any card to move it to the top",
         taskIds: [
           "explore", "work", "pet_treat", "career_work", "harvest_mandrake",
           "beast_train", "beast_feed", "quidditch", "divination", "riddle"
@@ -1635,6 +1636,11 @@
         sidebarCapEl.textContent = formatTime(info.remainingSec);
       }
 
+      const sidebarNextEl = document.getElementById("sidebar-capture-next");
+      if (sidebarNextEl) {
+        sidebarNextEl.textContent = `Next: ${info.targetStr} CST`;
+      }
+
       const displayEl = document.getElementById("display-capture-time");
       if (displayEl) {
         displayEl.textContent = formatTime(info.remainingSec);
@@ -1749,19 +1755,50 @@
       showToast(currentViewMode === "table" ? "📋 Switched to Compact Table View" : "⊞ Switched to 3-Column Grid View");
     }
 
+    // Click-to-Top Ordering (No dynamic auto-movement; click a box to bring it to the top)
+    let customTabOrders = {};
+    try {
+      customTabOrders = JSON.parse(localStorage.getItem("hogwarts_tab_order_v1") || "{}") || {};
+    } catch (e) {
+      customTabOrders = {};
+    }
+
+    function getOrderedTaskIds(tab) {
+      const saved = customTabOrders[tab.id];
+      if (!Array.isArray(saved) || saved.length === 0) {
+        return [...tab.taskIds];
+      }
+      const validSet = new Set(tab.taskIds);
+      const ordered = saved.filter(id => validSet.has(id));
+      tab.taskIds.forEach(id => {
+        if (!ordered.includes(id)) ordered.push(id);
+      });
+      return ordered;
+    }
+
+    function bringTaskToTop(tabId, taskId) {
+      const tab = TABS_DATA.find(t => t.id === tabId);
+      if (!tab) return;
+      const currentOrder = getOrderedTaskIds(tab);
+      if (currentOrder[0] === taskId) return; // Already at top
+
+      const nextOrder = [taskId, ...currentOrder.filter(id => id !== taskId)];
+      customTabOrders[tabId] = nextOrder;
+      try {
+        localStorage.setItem("hogwarts_tab_order_v1", JSON.stringify(customTabOrders));
+      } catch (e) {}
+
+      renderCards();
+      const task = TASKS_DATA.find(t => t.id === taskId);
+      if (task) showToast(`📌 Moved ${task.name} to the top`);
+    }
+
     function selectTab(tabId) {
       if (!TABS_DATA.some(t => t.id === tabId)) return;
       activeTabId = tabId;
       localStorage.setItem("hogwarts_active_tab", activeTabId);
       renderTabs();
       renderCards();
-
-      const panel = document.getElementById("tabContentPanel");
-      if (panel) {
-        panel.style.animation = "none";
-        panel.offsetHeight; // force reflow
-        panel.style.animation = "fadeSlideIn 0.2s ease";
-      }
     }
 
     function renderTabs() {
@@ -1833,67 +1870,19 @@
 
       listEl.innerHTML = "";
 
-      // 1. CAPTURE TIME CST QUARTER-HOUR CLOCK (Shown in Activities tab)
-      if (activeTab.includeCaptureClock) {
-        const captureCard = document.createElement("div");
-        captureCard.id = "card-capture-time";
-        captureCard.className = "timer-card running";
-        captureCard.style.borderColor = "rgba(212, 175, 55, 0.7)";
-        captureCard.style.boxShadow = "0 4px 18px rgba(0, 0, 0, 0.6), inset 0 0 12px rgba(212, 175, 55, 0.08)";
-
-        captureCard.innerHTML = `
-          <div class="progress-bar-bg">
-            <div class="progress-bar-fill" id="progress-capture-time" style="background: linear-gradient(90deg, #b8860b, #d4af37, #f7d070);"></div>
-          </div>
-
-          <div class="card-row-top">
-            <div class="task-meta-compact">
-              <div class="task-icon-orb" style="border-color: #f7d070; box-shadow: 0 0 10px rgba(212, 175, 55, 0.4); font-size: 20px;">⏰</div>
-              <div class="task-info-compact">
-                <div class="task-name-compact" style="color: #f7d070; letter-spacing: 0.8px;">CAPTURE TIME</div>
-                <div class="task-badges-row">
-                  <span class="badge-duration" style="border-color: #d4af37; color: #f7d070; background: rgba(212, 175, 55, 0.1);">15M CST</span>
-                  <span class="badge-status running" id="status-badge-capture-time" style="background: rgba(212, 175, 55, 0.15); border-color: #d4af37; color: #f7d070;">
-                    🕒 CST Clock
-                  </span>
-                </div>
-              </div>
-            </div>
-            <div style="text-align: right; flex-shrink: 0;">
-              <div class="timer-display" id="display-capture-time" style="color: #f7d070; text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);">
-                --:--
-              </div>
-              <div id="cst-clock-sub" style="font-family: var(--font-mono); font-size: 10px; color: var(--parchment-muted); margin-top: 2px;">
-                --:--:-- CST
-              </div>
-            </div>
-          </div>
-
-          <div class="command-preview" id="capture-cst-preview" title="Central Standard Time (Chicago)">Next: --:-- -- CST &nbsp;•&nbsp; Chicago Time</div>
-
-          <div class="card-actions-row">
-            <a class="btn btn-quick btn-quick-compact" href="${CAPTURE_DISCORD_URI}" style="text-decoration: none;" title="Open Capture Channel in Discord Desktop App">
-              <span>⚡</span> Open Capture
-            </a>
-            <div class="btn-icon-group">
-              <a class="btn btn-discord btn-compact" href="${CAPTURE_DISCORD_URI}" title="Open Discord Channel">
-                <svg width="14" height="11" viewBox="0 0 127.14 96.36" fill="currentColor">
-                  <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,45.91,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,45.91,96.12,53,91.08,65.69,84.69,65.69Z"/>
-                </svg>
-              </a>
-            </div>
-          </div>
-        `;
-        listEl.appendChild(captureCard);
-      }
-
-      // 2. TASKS FOR THIS TAB
-      activeTab.taskIds.forEach(taskId => {
+      // TASKS FOR THIS TAB (Ordered by user click-to-top preference; Capture Time stays pinned in Left Sidebar)
+      const orderedTaskIds = getOrderedTaskIds(activeTab);
+      orderedTaskIds.forEach(taskId => {
         const task = TASKS_DATA.find(t => t.id === taskId);
         if (!task) return;
 
         const card = document.createElement("div");
         card.id = `card-${task.id}`;
+        card.title = "Click anywhere on this card to move it to the top";
+        card.onclick = (e) => {
+          if (e.target.closest("button, a")) return;
+          bringTaskToTop(activeTab.id, task.id);
+        };
 
         if (task.noTimer) {
           card.className = "timer-card";
@@ -1902,23 +1891,25 @@
               <div class="progress-bar-fill" style="width: 100%; background: linear-gradient(90deg, rgba(212,175,55,0.35), rgba(249,226,149,0.55));"></div>
             </div>
 
-            <div class="card-row-top">
-              <div class="task-meta-compact">
-                <div class="task-icon-orb">${task.icon}</div>
-                <div class="task-info-compact">
-                  <div class="task-name-compact">${task.name}</div>
-                  <div class="task-badges-row">
-                    <span class="badge-duration">NO TIMER</span>
-                    <span class="badge-status ready">INSTANT</span>
-                  </div>
+            <div class="task-meta-compact">
+              <div class="task-icon-orb">${task.icon}</div>
+              <div class="task-info-compact">
+                <div class="task-name-compact">${task.name}</div>
+                <div class="task-badges-row">
+                  <span class="badge-duration">NO TIMER</span>
+                  <span class="badge-status ready">INSTANT</span>
                 </div>
-              </div>
-              <div class="timer-display" style="font-size: 15px; color: var(--gold-burnished); letter-spacing: 0.5px;">
-                ⚡ Cast
               </div>
             </div>
 
-            <div class="command-preview" title="Incantation to copy">${task.command}</div>
+            <div class="card-time-cmd-row">
+              <div class="timer-display-box">
+                <div class="timer-display" style="font-size: 14px; color: var(--gold-burnished); letter-spacing: 0.5px;">
+                  ⚡ Cast
+                </div>
+              </div>
+              <div class="command-preview" title="Incantation to copy">${task.command}</div>
+            </div>
 
             <div class="card-actions-row">
               <button class="btn btn-quick btn-quick-compact" onclick="copyAndOpenDiscord('${task.id}')" title="1-Click: Copy incantation & fly to Discord">
@@ -1950,25 +1941,27 @@
             <div class="progress-bar-fill" id="progress-${task.id}" style="width: ${timer.isRunning ? percent : (isReady ? 0 : percent)}%"></div>
           </div>
 
-          <div class="card-row-top">
-            <div class="task-meta-compact">
-              <div class="task-icon-orb">${task.icon}</div>
-              <div class="task-info-compact">
-                <div class="task-name-compact">${task.name}</div>
-                <div class="task-badges-row">
-                  <span class="badge-duration">${formatDurationLabel(task.durationSec)}</span>
-                  <span class="badge-status ${timer.isRunning ? 'running' : 'idle'}" id="status-badge-${task.id}">
-                    ${timer.isRunning ? 'Brewing' : 'Ready'}
-                  </span>
-                </div>
+          <div class="task-meta-compact">
+            <div class="task-icon-orb">${task.icon}</div>
+            <div class="task-info-compact">
+              <div class="task-name-compact">${task.name}</div>
+              <div class="task-badges-row">
+                <span class="badge-duration">${formatDurationLabel(task.durationSec)}</span>
+                <span class="badge-status ${timer.isRunning ? 'running' : 'idle'}" id="status-badge-${task.id}">
+                  ${timer.isRunning ? 'Brewing' : 'Ready'}
+                </span>
               </div>
-            </div>
-            <div class="timer-display" id="display-${task.id}">
-              ${formatTime(timer.remainingSec)}
             </div>
           </div>
 
-          <div class="command-preview" title="Incantation to copy">${task.command}</div>
+          <div class="card-time-cmd-row">
+            <div class="timer-display-box">
+              <div class="timer-display" id="display-${task.id}">
+                ${formatTime(timer.remainingSec)}
+              </div>
+            </div>
+            <div class="command-preview" title="Incantation to copy">${task.command}</div>
+          </div>
 
           <div class="card-actions-row">
             <button class="btn btn-quick btn-quick-compact" onclick="copyAndOpenDiscord('${task.id}')" title="1-Click: Copy incantation & fly to Discord">
@@ -1995,64 +1988,6 @@
 
         listEl.appendChild(card);
       });
-
-      // 3. HOGWARTS COMMAND HUB / PORTAL (Slot 12 in Activities tab for a balanced 3x4 Grid)
-      if (activeTab.id === "activities") {
-        const hubCard = document.createElement("div");
-        hubCard.id = "card-hogwarts-hub";
-        hubCard.className = "timer-card";
-        hubCard.style.borderColor = "rgba(212, 175, 55, 0.45)";
-        hubCard.style.background = "linear-gradient(135deg, rgba(28, 20, 14, 0.95), rgba(16, 12, 9, 0.98))";
-
-        hubCard.innerHTML = `
-          <div class="progress-bar-bg">
-            <div class="progress-bar-fill" style="width: 100%; background: linear-gradient(90deg, #d4af37, #f7d070);"></div>
-          </div>
-
-          <div class="card-row-top">
-            <div class="task-meta-compact">
-              <div class="task-icon-orb" style="border-color: var(--gold-primary); font-size: 20px;">⚡</div>
-              <div class="task-info-compact">
-                <div class="task-name-compact" style="color: var(--gold-bright); letter-spacing: 0.8px;">HOGWARTS REALM</div>
-                <div class="task-badges-row">
-                  <span class="badge-duration" style="background: rgba(212, 175, 55, 0.15); border-color: var(--gold-burnished); color: var(--gold-bright);">10 TIMERS</span>
-                  <span class="badge-status ready">ACTIVE</span>
-                </div>
-              </div>
-            </div>
-            <div style="text-align: right; flex-shrink: 0;">
-              <div style="font-family: var(--font-heading); font-size: 13px; color: var(--gold-light); font-weight: 700;">
-                🏰 ACADEMY
-              </div>
-              <div style="font-family: var(--font-mono); font-size: 10px; color: var(--parchment-muted); margin-top: 2px;">
-                Floo Network
-              </div>
-            </div>
-          </div>
-
-          <div class="command-preview" style="color: var(--gold-light); display: flex; align-items: center; justify-content: space-between;">
-            <span>🔥 Cloud Sync: Cross-Device Active</span>
-            <span style="color: var(--parchment-muted); font-size: 10px;">CST Chicago</span>
-          </div>
-
-          <div class="card-actions-row">
-            <button class="btn btn-quick btn-quick-compact" onclick="openSyncModal()" style="font-size: 11.5px; padding: 6px 10px;" title="Open Floo Network Sync Settings">
-              <span>🔥</span> Floo Sync
-            </button>
-            <div class="btn-icon-group">
-              <button class="btn btn-pause btn-compact" onclick="toggleSound()" title="Toggle Sound">
-                <span>🔊</span>
-              </button>
-              <a class="btn btn-discord btn-compact" href="discord://discord.com/channels/${SERVER_ID}" title="Open Hogwarts Discord">
-                <svg width="14" height="11" viewBox="0 0 127.14 96.36" fill="currentColor">
-                  <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,45.91,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,45.91,96.12,53,91.08,65.69,84.69,65.69Z"/>
-                </svg>
-              </a>
-            </div>
-          </div>
-        `;
-        listEl.appendChild(hubCard);
-      }
 
       applyViewMode();
       updateCaptureClock();
@@ -2706,7 +2641,6 @@
       renderTabs();
       renderCards();
       updateNotificationButtonState();
-      initMagicalParticles();
       initFlooSync();
 
       if (!state.soundEnabled) {

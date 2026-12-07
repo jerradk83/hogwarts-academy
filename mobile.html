@@ -285,9 +285,8 @@
       font-weight: 700;
       color: var(--gold-light);
       letter-spacing: 0.5px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      white-space: normal;
+      line-height: 1.25;
     }
 
     .task-sub {
@@ -585,6 +584,18 @@
         </a>
       </div>
     </header>
+
+    <!-- Pinned Capture Time CST Clock Strip -->
+    <a href="discord://discord.com/channels/1566057824159793233/1566456160368730213" onclick="openCaptureDiscordMobile(); return false;" style="display:flex; align-items:center; justify-content:space-between; background:rgba(212,175,55,0.12); border:1.5px solid rgba(212,175,55,0.55); border-radius:12px; padding:9px 14px; margin-bottom:10px; text-decoration:none;">
+      <div>
+        <div style="font-family:var(--font-heading); font-size:12px; font-weight:800; color:#f7d070; letter-spacing:0.8px;">⏰ CAPTURE TIME</div>
+        <div id="mobile-capture-next" style="font-family:var(--font-mono); font-size:10.5px; color:var(--parchment-muted); margin-top:2px;">Next: --:-- CST</div>
+      </div>
+      <div style="text-align:right;">
+        <div id="display-capture-time" style="font-family:var(--font-heading); font-size:20px; font-weight:800; color:#f7d070;">--:--</div>
+        <div style="font-size:10px; color:var(--gold-light); font-family:var(--font-heading);">⚡ Open Capture</div>
+      </div>
+    </a>
 
     <!-- Scrollable Chapter Tabs -->
     <nav class="mobile-tabs-bar" id="mobileTabsBar" aria-label="Hogwarts Tabs"></nav>
@@ -1087,6 +1098,11 @@
         previewEl.innerHTML = `Next: <strong>${info.targetStr} CST</strong> • Chicago Time`;
       }
 
+      const mobileNextEl = document.getElementById("mobile-capture-next");
+      if (mobileNextEl) {
+        mobileNextEl.textContent = `Next: ${info.targetStr} CST • Chicago`;
+      }
+
       const clockSubEl = document.getElementById("cst-clock-sub");
       if (clockSubEl) {
         clockSubEl.textContent = `${info.currentStr} CST`;
@@ -1188,66 +1204,60 @@
       });
     }
 
+    // Click-to-Top Ordering (Tap any card box to move it to the top)
+    let customTabOrders = {};
+    try {
+      customTabOrders = JSON.parse(localStorage.getItem("hogwarts_mobile_tab_order_v1") || "{}") || {};
+    } catch (e) {
+      customTabOrders = {};
+    }
+
+    function getOrderedTaskIds(tab) {
+      const saved = customTabOrders[tab.id];
+      if (!Array.isArray(saved) || saved.length === 0) {
+        return [...tab.taskIds];
+      }
+      const validSet = new Set(tab.taskIds);
+      const ordered = saved.filter(id => validSet.has(id));
+      tab.taskIds.forEach(id => {
+        if (!ordered.includes(id)) ordered.push(id);
+      });
+      return ordered;
+    }
+
+    function bringTaskToTop(tabId, taskId) {
+      const tab = TABS_DATA.find(t => t.id === tabId);
+      if (!tab) return;
+      const currentOrder = getOrderedTaskIds(tab);
+      if (currentOrder[0] === taskId) return;
+
+      customTabOrders[tabId] = [taskId, ...currentOrder.filter(id => id !== taskId)];
+      try {
+        localStorage.setItem("hogwarts_mobile_tab_order_v1", JSON.stringify(customTabOrders));
+      } catch (e) {}
+
+      renderCards();
+      const task = TASKS_DATA.find(t => t.id === taskId);
+      if (task) showToast(`📌 Moved ${task.name} to top`);
+    }
+
     function renderCards() {
       const listEl = document.getElementById("timerList");
       listEl.innerHTML = "";
       const activeTab = TABS_DATA.find(t => t.id === activeTabId) || TABS_DATA[0];
 
-      // 1. CAPTURE TIME CST QUARTER-HOUR CLOCK (Shown in Activities tab)
-      if (activeTab.includeCaptureClock) {
-        const captureCard = document.createElement("div");
-        captureCard.id = "card-capture-time";
-        captureCard.className = "mobile-card running";
-        captureCard.style.borderColor = "rgba(212, 175, 55, 0.6)";
-        captureCard.style.boxShadow = "0 4px 15px rgba(0, 0, 0, 0.5), inset 0 0 10px rgba(212, 175, 55, 0.08)";
-
-        captureCard.innerHTML = `
-          <div class="progress-bar-bg">
-            <div class="progress-bar-fill" id="progress-capture-time" style="background: linear-gradient(90deg, #b8860b, #d4af37, #f7d070);"></div>
-          </div>
-
-          <div class="card-top">
-            <div class="card-title-group">
-              <div class="card-orb" style="border-color: #f7d070; box-shadow: 0 0 10px rgba(212, 175, 55, 0.4); font-size: 20px;">⏰</div>
-              <div class="card-titles">
-                <div class="task-name" style="color: #f7d070; letter-spacing: 1.5px;">CAPTURE TIME</div>
-                <div class="task-sub">
-                  <span class="badge-time" style="border-color: #d4af37; color: #f7d070; background: rgba(212, 175, 55, 0.1);">15M CST</span>
-                  <span class="badge-status running" style="background: rgba(212, 175, 55, 0.15); border-color: #d4af37; color: #f7d070;">
-                    🕒 CST Clock
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <div style="text-align: right;">
-              <div class="timer-display" id="display-capture-time" style="color: #f7d070; font-size: 22px;">
-                --:--
-              </div>
-              <div id="cst-clock-sub" style="font-family: var(--font-mono); font-size: 10px; color: var(--parchment-muted); margin-top: 2px;">
-                --:--:-- CST
-              </div>
-            </div>
-          </div>
-
-          <div class="card-command" id="capture-cst-preview">Next: --:-- -- CST • Chicago Time</div>
-
-          <div class="card-buttons">
-            <button class="btn-m btn-m-quick" onclick="openCaptureDiscordMobile()" style="flex: 1; justify-content: center; font-size: 14px;">
-              <span>⚡</span> Open Capture in Discord
-            </button>
-          </div>
-        `;
-        listEl.appendChild(captureCard);
-      }
-
-      // 2. TASKS FOR ACTIVE TAB
-      activeTab.taskIds.forEach(taskId => {
+      // TASKS FOR ACTIVE TAB (Capture Time is pinned above tabs)
+      const orderedTaskIds = getOrderedTaskIds(activeTab);
+      orderedTaskIds.forEach(taskId => {
         const task = TASKS_DATA.find(t => t.id === taskId);
         if (!task) return;
 
         const card = document.createElement("div");
         card.id = `card-${task.id}`;
+        card.onclick = (e) => {
+          if (e.target.closest("button, a")) return;
+          bringTaskToTop(activeTab.id, task.id);
+        };
 
         if (task.noTimer) {
           card.className = "mobile-card";
