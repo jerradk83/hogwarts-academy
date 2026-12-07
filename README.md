@@ -22,7 +22,7 @@ A dedicated cooldown timer and event clock widget built specifically for the **H
    - At every quarter-hour strike, sounds a magical chime, triggers an alert popup, and displays a direct button to the **Capture** channel on Discord (Server: `1566057824159793233`, Channel: `1566456160368730213`).
 
 3. **Organized Tabs & Channels (Server `1566057824159793233`):**
-   - **⚡ Activities:** All current cooldown timers (`EXPLORE`, `WORK`, `PET TREAT`, `CAREER WORK`, `HARVEST MANDRAKE`, `BEAST TRAIN`, `BEAST FEED`, `QUIDDITCH`, `DIVINATION`, `RIDDLE`) + Capture Clock.
+   - **⚡ Activities (`1566456143851692143`):** `/pet-feed` (2h), `/career work` (2h)
    - **☀️ Daily (`1566456138067738849`):** `/daily` (24h), `/quests` (24h), `/questclaim` (24h)
    - **🐉 Creatures (`1566456160368730213`):** `/beast feed` (6h), `/beast train` (4h)
    - **🧹 Quidditch (`1566456162906542130`):** `/quidditch` (5m)
