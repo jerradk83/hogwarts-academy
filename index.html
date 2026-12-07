@@ -238,7 +238,7 @@
     /* Left Sidebar + Side Screen Workspace Layout */
     .workspace-layout {
       display: grid;
-      grid-template-columns: 235px 1fr;
+      grid-template-columns: 255px 1fr;
       gap: 16px;
       align-items: start;
     }
@@ -260,12 +260,27 @@
       font-family: var(--font-heading);
       font-size: 10px;
       font-weight: 800;
-      letter-spacing: 1.8px;
+      letter-spacing: 1.4px;
       color: var(--gold-burnished);
       text-transform: uppercase;
-      padding: 2px 8px 6px;
+      padding: 2px 6px 6px;
       border-bottom: 1px solid rgba(212, 175, 55, 0.2);
       margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .sidebar-legend {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: none;
+      color: var(--parchment-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .sidebar-capture-pill {
@@ -362,6 +377,13 @@
       text-overflow: ellipsis;
     }
 
+    .tab-badges-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
     .tab-badge {
       font-family: var(--font-heading);
       font-size: 10px;
@@ -372,6 +394,12 @@
       color: var(--parchment-muted);
       border: 1px solid rgba(255, 255, 255, 0.1);
       flex-shrink: 0;
+    }
+
+    .tab-badge.ready {
+      background: rgba(46, 204, 113, 0.18);
+      color: #4be38a;
+      border-color: rgba(46, 204, 113, 0.55);
     }
 
     .tab-badge.running {
@@ -1104,7 +1132,10 @@
     <!-- Left Sidebar + Right Side Screen -->
     <div class="workspace-layout">
       <aside class="tabs-sidebar" aria-label="Hogwarts Chapters">
-        <div class="sidebar-section-title">Spellbook Tabs</div>
+        <div class="sidebar-section-title">
+          <span>Tabs</span>
+          <span class="sidebar-legend"><span style="color:#4be38a;">✓ Ready</span> • <span style="color:#ffea79;">⏳ Active</span></span>
+        </div>
         <a class="sidebar-capture-pill" href="discord://discord.com/channels/1566057824159793233/1566456160368730213" title="Live CST Quarter-Hour Capture Countdown — Click to Open Capture Channel">
           <div>
             <div class="sidebar-capture-label"><span>⏰</span> CAPTURE TIME</div>
@@ -1804,27 +1835,43 @@
       navEl.innerHTML = "";
 
       TABS_DATA.forEach(tab => {
-        const runningCount = tab.taskIds.reduce((acc, id) => {
-          const t = state.timers[id];
-          return acc + (t && t.isRunning ? 1 : 0);
-        }, 0);
+        let runningCount = 0;
+        let readyCount = 0;
+
+        tab.taskIds.forEach(id => {
+          const task = TASKS_DATA.find(item => item.id === id);
+          if (!task) return;
+          if (task.noTimer) {
+            readyCount += 1;
+          } else {
+            const t = state.timers[id];
+            if (t && t.isRunning) {
+              runningCount += 1;
+            } else {
+              readyCount += 1;
+            }
+          }
+        });
 
         const btn = document.createElement("button");
         btn.className = `tab-btn ${tab.id === activeTabId ? "active" : ""}`;
         btn.onclick = () => selectTab(tab.id);
-        btn.title = `${tab.name}: ${tab.desc}`;
+        btn.title = `${tab.name}: ${readyCount} ready to use, ${runningCount} running`;
 
-        const totalCount = tab.taskIds.length;
-        const badgeHtml = runningCount > 0
-          ? `<span class="tab-badge running" title="${runningCount} running">⏳ ${runningCount}</span>`
-          : `<span class="tab-badge">${totalCount}</span>`;
+        const badges = [];
+        if (readyCount > 0) {
+          badges.push(`<span class="tab-badge ready" title="${readyCount} ready to use">✓ ${readyCount}</span>`);
+        }
+        if (runningCount > 0) {
+          badges.push(`<span class="tab-badge running" title="${runningCount} timer(s) going">⏳ ${runningCount}</span>`);
+        }
 
         btn.innerHTML = `
           <span class="tab-btn-left">
             <span class="tab-btn-icon">${tab.icon}</span>
             <span class="tab-btn-label">${tab.name}</span>
           </span>
-          ${badgeHtml}
+          <span class="tab-badges-group">${badges.join("")}</span>
         `;
         navEl.appendChild(btn);
       });

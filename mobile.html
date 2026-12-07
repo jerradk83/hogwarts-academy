@@ -190,9 +190,16 @@
       color: var(--parchment-muted);
     }
 
+    .m-tab-badge.ready {
+      background: rgba(46, 204, 113, 0.2);
+      color: #4be38a;
+      border: 1px solid rgba(46, 204, 113, 0.5);
+    }
+
     .m-tab-badge.running {
       background: rgba(212, 175, 55, 0.3);
       color: var(--gold-bright);
+      border: 1px solid rgba(212, 175, 55, 0.6);
     }
 
     /* Timer Cards */
@@ -1182,20 +1189,33 @@
       bar.innerHTML = "";
 
       TABS_DATA.forEach(tab => {
-        const runningCount = tab.taskIds.reduce((acc, id) => {
-          const t = state.timers[id];
-          return acc + (t && t.isRunning ? 1 : 0);
-        }, 0);
+        let runningCount = 0;
+        let readyCount = 0;
+
+        tab.taskIds.forEach(id => {
+          const task = TASKS_DATA.find(item => item.id === id);
+          if (!task) return;
+          if (task.noTimer) {
+            readyCount += 1;
+          } else {
+            const t = state.timers[id];
+            if (t && t.isRunning) {
+              runningCount += 1;
+            } else {
+              readyCount += 1;
+            }
+          }
+        });
 
         const btn = document.createElement("button");
         btn.className = `m-tab-btn ${tab.id === activeTabId ? "active" : ""}`;
         btn.onclick = () => selectTab(tab.id);
 
-        const badge = runningCount > 0
-          ? `<span class="m-tab-badge running">⏳ ${runningCount}</span>`
-          : `<span class="m-tab-badge">${tab.taskIds.length}</span>`;
+        const badges = [];
+        if (readyCount > 0) badges.push(`<span class="m-tab-badge ready">✓ ${readyCount}</span>`);
+        if (runningCount > 0) badges.push(`<span class="m-tab-badge running">⏳ ${runningCount}</span>`);
 
-        btn.innerHTML = `<span>${tab.icon}</span><span>${tab.name}</span>${badge}`;
+        btn.innerHTML = `<span>${tab.icon}</span><span>${tab.name}</span>${badges.join("")}`;
         bar.appendChild(btn);
       });
     }
